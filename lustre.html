@@ -740,16 +740,26 @@
     .vibe-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--vacc, #888888) 16%, rgba(255,255,255,0.07)); border: 1px solid color-mix(in srgb, var(--vacc, #888888) 38%, transparent); font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.9); letter-spacing: 0.01em; }
     .vibe-chip-emoji { font-size: 12.5px; line-height: 1; }
     #vibeFxLayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 7; }
-    .fx-mote { position: absolute; border-radius: 50%; opacity: 0; animation: fxRise 3.4s ease-out both; will-change: transform, opacity; }
+    /* Vibe FX v2 (Michael, 23:32): every mote lives its own life — per-particle
+       size (--fx-s), duration (--fx-dur), sway path (--fx-x1 mid, --fx-x2 top),
+       rotation (--fx-r) and peak opacity (--fx-o) are set at spawn. Envelope:
+       fade in over the first 25%, gentle hold, fade out over the final 35%.
+       Abstract light only — heat is warm air, never fire: no sparkles, no embers. */
+    .fx-mote { position: absolute; border-radius: 50%; opacity: 0; will-change: transform, opacity; animation-duration: var(--fx-dur, 5.5s); animation-timing-function: linear; animation-fill-mode: both; }
     .fx-mote.fixed { position: fixed; z-index: 900; }
-    .fx-mote.heat { width: 13px; height: 13px; background: radial-gradient(circle, rgba(255,150,90,0.55), rgba(255,90,60,0) 70%); filter: blur(2px); }
-    .fx-mote.heat.rose { background: radial-gradient(circle, rgba(255,130,160,0.5), rgba(255,80,120,0) 70%); }
-    .fx-mote.gold { width: 11px; height: 11px; background: radial-gradient(circle, rgba(255,227,150,0.65), rgba(238,194,94,0) 70%); filter: blur(1px); }
-    .fx-mote.leaf { width: 9px; height: 12px; border-radius: 60% 40% 60% 40%; background: radial-gradient(circle at 35% 35%, rgba(150,230,150,0.65), rgba(60,160,90,0.15) 75%); }
-    .fx-mote.water { width: 8px; height: 8px; background: radial-gradient(circle at 35% 30%, rgba(190,230,255,0.8), rgba(90,150,255,0.12) 72%); box-shadow: inset 0 0 2px rgba(255,255,255,0.7); }
-    .fx-mote.moon { width: 10px; height: 10px; background: radial-gradient(circle, rgba(235,230,255,0.5), rgba(200,190,255,0) 70%); filter: blur(1.5px); }
-    .fx-mote.smoke { width: 16px; height: 16px; background: radial-gradient(circle, rgba(200,200,205,0.32), rgba(160,160,170,0) 70%); filter: blur(3px); }
-    @keyframes fxRise { 0% { opacity: 0; transform: translate(0, 6px) scale(0.7); } 18% { opacity: var(--fx-o, 0.8); } 100% { opacity: 0; transform: translate(var(--fx-x, 6px), -52px) scale(1.15); } }
+    .fx-mote.heat { width: 10px; height: 22px; background: radial-gradient(ellipse 60% 50% at 50% 68%, rgba(255,178,105,0.9), rgba(255,122,58,0.38) 48%, rgba(255,92,40,0) 72%); filter: blur(3px); mix-blend-mode: screen; animation-name: fxHeat; }
+    .fx-mote.heat.rose { background: radial-gradient(ellipse 60% 50% at 50% 68%, rgba(255,158,182,0.85), rgba(255,96,138,0.34) 48%, rgba(255,80,120,0) 72%); }
+    .fx-mote.gold { width: 11px; height: 11px; background: radial-gradient(circle, rgba(255,230,155,0.75), rgba(238,194,94,0) 70%); filter: blur(1px); animation-name: fxGold; }
+    .fx-mote.leaf { width: 10px; height: 13px; border-radius: 60% 40% 60% 40%; background: radial-gradient(circle at 35% 35%, rgba(158,235,158,0.7), rgba(62,166,94,0.18) 75%); animation-name: fxLeaf; }
+    .fx-mote.water { width: 9px; height: 9px; background: radial-gradient(circle at 35% 28%, rgba(225,245,255,0.95), rgba(150,200,255,0.35) 45%, rgba(90,150,255,0.1) 72%); box-shadow: inset 0 0 2px rgba(255,255,255,0.75); animation-name: fxWater; }
+    .fx-mote.moon { width: 12px; height: 12px; background: radial-gradient(circle, rgba(238,233,255,0.55), rgba(203,192,255,0) 70%); filter: blur(2.5px); animation-name: fxMoon; }
+    .fx-mote.smoke { width: 18px; height: 18px; background: radial-gradient(circle, rgba(205,205,212,0.4), rgba(165,165,175,0) 70%); filter: blur(4px); animation-name: fxSmoke; }
+    @keyframes fxHeat { 0% { opacity: 0; transform: translate(0, 8px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.75)); } 25% { opacity: var(--fx-o, 0.5); } 40% { opacity: calc(var(--fx-o, 0.5) * 0.84); } 45% { transform: translate(var(--fx-x1, 4px), -28px) rotate(calc(var(--fx-r, 6deg) * 0.45)) scale(var(--fx-s, 1)); } 55% { opacity: var(--fx-o, 0.5); } 65% { opacity: calc(var(--fx-o, 0.5) * 0.92); } 100% { opacity: 0; transform: translate(var(--fx-x2, 8px), -68px) rotate(var(--fx-r, 6deg)) scale(calc(var(--fx-s, 1) * 1.15)); } }
+    @keyframes fxLeaf { 0% { opacity: 0; transform: translate(0, 6px) rotate(calc(var(--fx-r, 30deg) * -0.7)) scale(calc(var(--fx-s, 1) * 0.8)); border-radius: 60% 40% 60% 40%; } 25% { opacity: var(--fx-o, 0.45); } 50% { transform: translate(var(--fx-x1, 10px), -26px) rotate(calc(var(--fx-r, 30deg) * 0.3)) scale(var(--fx-s, 1)); border-radius: 40% 60% 45% 55%; } 65% { opacity: var(--fx-o, 0.45); } 100% { opacity: 0; transform: translate(var(--fx-x2, 18px), -56px) rotate(var(--fx-r, 30deg)) scale(calc(var(--fx-s, 1) * 1.05)); border-radius: 55% 45% 60% 40%; } }
+    @keyframes fxWater { 0% { opacity: 0; transform: translate(0, 6px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.8)); } 25% { opacity: var(--fx-o, 0.5); } 45% { transform: translate(var(--fx-x1, 3px), -24px) rotate(calc(var(--fx-r, 4deg) * 0.5)) scale(calc(var(--fx-s, 1) * 1.1)); } 60% { transform: translate(calc(var(--fx-x1, 3px) * 1.4), -36px) rotate(calc(var(--fx-r, 4deg) * 0.75)) scale(calc(var(--fx-s, 1) * 0.94)); } 65% { opacity: var(--fx-o, 0.5); } 100% { opacity: 0; transform: translate(var(--fx-x2, 6px), -54px) rotate(var(--fx-r, 4deg)) scale(var(--fx-s, 1)); } }
+    @keyframes fxMoon { 0% { opacity: 0; transform: translate(0, 4px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.85)); } 25% { opacity: var(--fx-o, 0.3); } 45% { transform: translate(var(--fx-x1, 12px), -14px) rotate(calc(var(--fx-r, 6deg) * 0.5)) scale(var(--fx-s, 1)); } 65% { opacity: var(--fx-o, 0.3); } 100% { opacity: 0; transform: translate(var(--fx-x2, 30px), -30px) rotate(var(--fx-r, 6deg)) scale(calc(var(--fx-s, 1) * 1.1)); } }
+    @keyframes fxSmoke { 0% { opacity: 0; transform: translate(0, 6px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.65)); } 25% { opacity: var(--fx-o, 0.22); } 45% { transform: translate(var(--fx-x1, 4px), -26px) rotate(calc(var(--fx-r, 10deg) * 0.5)) scale(calc(var(--fx-s, 1) * 1.45)); } 65% { opacity: calc(var(--fx-o, 0.22) * 0.8); } 100% { opacity: 0; transform: translate(var(--fx-x2, 8px), -58px) rotate(var(--fx-r, 10deg)) scale(calc(var(--fx-s, 1) * 2.2)); } }
+    @keyframes fxGold { 0% { opacity: 0; transform: translate(0, 7px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.8)); } 25% { opacity: var(--fx-o, 0.55); } 45% { transform: translate(var(--fx-x1, 4px), -25px) rotate(calc(var(--fx-r, 6deg) * 0.5)) scale(var(--fx-s, 1)); } 65% { opacity: var(--fx-o, 0.55); } 100% { opacity: 0; transform: translate(var(--fx-x2, 7px), -56px) rotate(var(--fx-r, 6deg)) scale(calc(var(--fx-s, 1) * 1.1)); } }
     .fx-heart { position: fixed; z-index: 900; pointer-events: none; opacity: 0; animation: heartFloat 1.15s ease-out both; will-change: transform, opacity; }
     @keyframes heartFloat { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); } 16% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--hx, 0px)), calc(-50% - 74px)) scale(1.05) rotate(var(--hr, 10deg)); } }
     .btn-celebrate { animation: btnCelebrate 0.7s var(--ease-calm); }
@@ -4516,11 +4526,10 @@
         s.className = "fx-mote fixed " + type + " " + extra;
         s.style.left = (r.left + r.width * (0.2 + Math.random() * 0.6)) + "px";
         s.style.top = (r.top + 2) + "px";
-        s.style.setProperty("--fx-x", (Math.random() * 30 - 15).toFixed(0) + "px");
-        s.style.setProperty("--fx-o", (0.5 + Math.random() * 0.35).toFixed(2));
+        const dur = fxVars(s, type, true); // v2 per-particle life, burst tempo
         s.style.animationDelay = (i * 110) + "ms";
         document.body.appendChild(s);
-        setTimeout(() => s.remove(), 3800);
+        setTimeout(() => s.remove(), i * 110 + dur * 1000 + 400);
       }
     }
     // Return celebrations: an action done elsewhere (share sheet, booking
@@ -4552,11 +4561,39 @@
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(maybeCelebrate, 350); });
     // Vibe motes: the chosen emoji expressed as weather, never as itself.
     const VIBE_FX = { "😈": "heat", "🔥": "heat", "🌿": "leaf", "🌱": "leaf", "🍃": "leaf", "🌊": "water", "💧": "water", "🌙": "moon", "💨": "smoke", "☁️": "smoke" };
+    // Vibe FX v2 tuning (Michael, 23:32): per-type life ranges — duration (s),
+    // peak opacity, sway magnitudes (px: mid --fx-x1, top --fx-x2), total
+    // rotation (deg). Heat alone bends in an S (x2 against the lean).
+    const FX_TUNING = {
+      heat:  { dur: [4.5, 6.5], o: [0.38, 0.55], x1: 10, x2: 13, r: 10, sCurve: true },
+      leaf:  { dur: [6, 8],     o: [0.35, 0.5],  x1: 16, x2: 24, r: 40 },
+      water: { dur: [5, 6.5],   o: [0.4, 0.55],  x1: 6,  x2: 9,  r: 6 },
+      moon:  { dur: [7, 9],     o: [0.2, 0.34],  x1: 14, x2: 30, r: 8 },
+      smoke: { dur: [7, 9],     o: [0.16, 0.28], x1: 8,  x2: 12, r: 14 },
+      gold:  { dur: [4.5, 6],   o: [0.4, 0.6],   x1: 7,  x2: 11, r: 8 }
+    };
+    const FX_MOTE_CAP = 7; // concurrent ambient motes — the air stays breathable
+    // Give one mote its own life; returns its duration in seconds. Burst mode
+    // (celebrations via fixedMotes) runs a touch quicker and brighter.
+    function fxVars(s, type, burst) {
+      const t = FX_TUNING[type] || FX_TUNING.moon;
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const dir = Math.random() < 0.5 ? -1 : 1;
+      const dur = burst ? rnd(3.8, 5) : rnd(t.dur[0], t.dur[1]);
+      s.style.setProperty("--fx-dur", dur.toFixed(2) + "s");
+      s.style.setProperty("--fx-s", rnd(0.7, 1.6).toFixed(2));
+      s.style.setProperty("--fx-o", (burst ? rnd(0.5, 0.85) : rnd(t.o[0], t.o[1])).toFixed(2));
+      s.style.setProperty("--fx-x1", (dir * rnd(0.3, 1) * t.x1).toFixed(0) + "px");
+      s.style.setProperty("--fx-x2", ((t.sCurve ? -dir : dir) * rnd(0.5, 1) * t.x2).toFixed(0) + "px");
+      s.style.setProperty("--fx-r", (dir * rnd(0.4, 1) * t.r).toFixed(0) + "deg");
+      return dur;
+    }
     let vibeTimer = null;
     function spawnVibeMote(creator) {
       const layer = document.getElementById("vibeFxLayer");
       const ov = document.getElementById("profileOverlay");
       if (!layer || !ov.classList.contains("open")) return;
+      if (layer.childElementCount >= FX_MOTE_CAP) return; // at cap — skip this breath
       const anchors = [ov.querySelector(".btn-apple-book-circle"), ov.querySelector("#shortlistBtn"), ov.querySelector(".share-action"), ov.querySelector(".apple-display-name")].filter(Boolean);
       if (!anchors.length) return;
       const a = anchors[Math.floor(Math.random() * anchors.length)];
@@ -4566,18 +4603,19 @@
       s.className = "fx-mote " + type + (creator.id === "valentina" && type === "heat" ? " rose" : "");
       s.style.left = (r.left - lr.left + r.width * (0.25 + Math.random() * 0.5)) + "px";
       s.style.top = (r.top - lr.top + 2) + "px";
-      s.style.setProperty("--fx-x", (Math.random() * 22 - 11).toFixed(0) + "px");
-      s.style.setProperty("--fx-o", (0.5 + Math.random() * 0.35).toFixed(2));
+      const dur = fxVars(s, type, false);
       layer.appendChild(s);
-      setTimeout(() => s.remove(), 3600);
+      setTimeout(() => s.remove(), dur * 1000 + 400);
     }
     function startVibeFx(creator) {
       stopVibeFx();
       if (!creator.vibe || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       spawnVibeMote(creator);
-      vibeTimer = setInterval(() => spawnVibeMote(creator), 2400);
+      // Jittered rhythm (1.6–3.2s, re-rolled every breath) — never a metronome.
+      const tick = () => { spawnVibeMote(creator); vibeTimer = setTimeout(tick, 1600 + Math.random() * 1600); };
+      vibeTimer = setTimeout(tick, 1600 + Math.random() * 1600);
     }
-    function stopVibeFx() { if (vibeTimer) { clearInterval(vibeTimer); vibeTimer = null; } const l = document.getElementById("vibeFxLayer"); if (l) l.innerHTML = ""; }
+    function stopVibeFx() { if (vibeTimer) { clearTimeout(vibeTimer); vibeTimer = null; } const l = document.getElementById("vibeFxLayer"); if (l) l.innerHTML = ""; }
     function toggleShortlist(creatorId) {
       if (creatorId === state.generatedProfileId) return; // never shortlist yourself
       setTimeout(persistState, 0);
