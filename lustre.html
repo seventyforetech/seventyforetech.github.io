@@ -2444,6 +2444,70 @@
       transform: translate(-50%, 0);
     }
 
+  
+    /* ===== ADMIN (Phase A prototype, 9 Dec) ===== */
+    .adm-entry { pointer-events: auto; border: 1px solid rgba(238,194,94,0.55); color: #eec25e; background: rgba(20,16,29,0.5); backdrop-filter: blur(8px); font: 600 11px/1 -apple-system, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 13px; border-radius: 999px; cursor: pointer; }
+    .admin-overlay { position: absolute; inset: 0; z-index: 300; background: #131020; color: #f2ede6; display: flex; flex-direction: column; transform: translateY(103%); pointer-events: none; transition: transform 0.45s cubic-bezier(0.32, 0.72, 0.24, 1); }
+    .admin-overlay.open { transform: none; pointer-events: auto; }
+    .adm-top { display: flex; align-items: center; gap: 10px; padding: calc(14px + var(--sat, 0px)) 18px 10px; }
+    .adm-top .adm-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 21px; letter-spacing: 0.22em; color: #eec25e; }
+    .adm-top .adm-sub { font-size: 11px; color: rgba(242,237,230,0.55); margin-top: 2px; }
+    .adm-close { margin-left: auto; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #fff; font-size: 15px; cursor: pointer; }
+    .adm-proto { margin: 2px 18px 8px; font-size: 11px; color: rgba(238,194,94,0.85); background: rgba(238,194,94,0.08); border: 1px solid rgba(238,194,94,0.22); padding: 7px 11px; border-radius: 10px; }
+    .adm-tabs { display: flex; gap: 7px; padding: 4px 18px 10px; overflow-x: auto; scrollbar-width: none; }
+    .adm-tabs::-webkit-scrollbar { display: none; }
+    .adm-tab { flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: rgba(242,237,230,0.75); font: 600 12px -apple-system, sans-serif; padding: 8px 13px; border-radius: 999px; cursor: pointer; }
+    .adm-tab.active { background: #eec25e; border-color: #eec25e; color: #221a08; }
+    .adm-body { flex: 1; overflow-y: auto; padding: 4px 18px calc(26px + var(--sab, 0px)); }
+    .adm-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .adm-stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 14px; }
+    .adm-stat b { display: block; font-size: 26px; font-weight: 700; }
+    .adm-stat span { font-size: 11.5px; color: rgba(242,237,230,0.6); }
+    .adm-h { font: 600 13px -apple-system, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(242,237,230,0.55); margin: 20px 0 10px; }
+    .adm-row { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.08); border-radius: 15px; padding: 10px 12px; margin-bottom: 9px; }
+    .adm-row img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; }
+    .adm-row .adm-row-main { flex: 1; min-width: 0; }
+    .adm-row .adm-row-name { font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .adm-row .adm-row-sub { font-size: 12px; color: rgba(242,237,230,0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .adm-pill { flex: 0 0 auto; font: 700 10px -apple-system, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,0.1); color: rgba(242,237,230,0.8); }
+    .adm-pill.live, .adm-pill.claimed { background: rgba(64,199,122,0.18); color: #6fe3a1; }
+    .adm-pill.draft, .adm-pill.created { background: rgba(238,194,94,0.16); color: #eec25e; }
+    .adm-pill.sent { background: rgba(96,150,255,0.16); color: #93baff; }
+    .adm-pill.opened { background: rgba(190,120,255,0.16); color: #d3a1ff; }
+    .adm-btn { border: none; cursor: pointer; font: 600 13px -apple-system, sans-serif; padding: 11px 16px; border-radius: 12px; background: #eec25e; color: #221a08; }
+    .adm-btn.ghost { background: rgba(255,255,255,0.07); color: #f2ede6; border: 1px solid rgba(255,255,255,0.14); }
+    .adm-btn.small { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+    .adm-btn:disabled { opacity: 0.4; }
+    .adm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .adm-flag { display: inline-block; font: 600 10.5px -apple-system, sans-serif; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: rgba(242,237,230,0.65); margin: 2px 3px 0 0; }
+    .adm-flag.on { background: rgba(238,194,94,0.2); color: #eec25e; }
+    .adm-sheet-wrap { position: absolute; inset: 0; z-index: 40; display: none; }
+    .adm-sheet-wrap.open { display: block; }
+    .adm-sheet-bg { position: absolute; inset: 0; background: rgba(5,4,10,0.6); }
+    .adm-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; background: #1d1830; border-radius: 22px 22px 0 0; padding: 12px 20px calc(22px + var(--sab, 0px)); }
+    .adm-sheet h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 23px; margin: 6px 0 12px; }
+    .adm-field { margin-bottom: 12px; }
+    .adm-field label { display: block; font: 600 11px -apple-system, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(242,237,230,0.5); margin-bottom: 6px; }
+    .adm-field input, .adm-field textarea, .adm-field select { width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.13); border-radius: 11px; color: #fff; font: 400 14.5px -apple-system, sans-serif; padding: 11px 12px; }
+    .adm-check { display: flex; gap: 10px; align-items: flex-start; background: rgba(238,194,94,0.07); border: 1px solid rgba(238,194,94,0.25); border-radius: 12px; padding: 11px 12px; font-size: 13px; line-height: 1.45; }
+    .adm-check input { width: 19px; height: 19px; margin-top: 1px; accent-color: #eec25e; }
+    .adm-qr { background: #fff; border-radius: 14px; padding: 10px; width: 148px; margin: 6px auto; display: block; }
+    .adm-link { font: 500 12.5px ui-monospace, monospace; background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.25); border-radius: 10px; padding: 10px 12px; word-break: break-all; color: #cfe0ff; }
+    .adm-note { font-size: 12px; color: rgba(242,237,230,0.5); line-height: 1.5; }
+    /* Welcome + board overlays */
+    .welcome-overlay { position: absolute; inset: 0; z-index: 320; background: #171126; color: #f6f1e7; display: flex; flex-direction: column; transform: translateY(103%); pointer-events: none; transition: transform 0.5s cubic-bezier(0.32, 0.72, 0.24, 1); overflow-y: auto; }
+    .welcome-overlay.open { transform: none; pointer-events: auto; }
+    .welcome-hero { position: relative; height: 330px; flex: 0 0 auto; }
+    .welcome-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .welcome-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,17,38,0.25), rgba(23,17,38,0) 40%, #171126 96%); }
+    .welcome-body { padding: 6px 26px calc(30px + var(--sab, 0px)); text-align: center; margin-top: -34px; position: relative; z-index: 2; }
+    .welcome-body h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 37px; margin: 10px 0 8px; }
+    .welcome-note { font-size: 15px; line-height: 1.6; color: rgba(246,241,231,0.82); font-style: italic; }
+    .board-overlay { position: absolute; inset: 0; z-index: 310; background: #16121f; color: #f2ede6; transform: translateY(103%); pointer-events: none; transition: transform 0.45s cubic-bezier(0.32, 0.72, 0.24, 1); overflow-y: auto; }
+    .board-overlay.open { transform: none; pointer-events: auto; }
+    .board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 18px; }
+    .board-grid img { width: 100%; height: 190px; object-fit: cover; border-radius: 14px; }
+
   </style>
 </head>
 <body>
@@ -2549,6 +2613,24 @@
         <button class="btn-pitch" onclick="saveFocusEditor()">Save position</button>
       </div>
     </div>
+    <div class="admin-overlay" id="adminOverlay">
+      <div class="adm-top">
+        <div>
+          <div class="adm-title">LUSTRE ADMIN</div>
+          <div class="adm-sub">Michael · Owner · 50/50 partnership</div>
+        </div>
+        <button class="adm-close" onclick="closeAdmin()" aria-label="Close admin">✕</button>
+      </div>
+      <div class="adm-proto">Phase A prototype — demo data, resets on reload. The real database arrives in Phase B (Claude Code build).</div>
+      <div class="adm-tabs" id="admTabs"></div>
+      <div class="adm-body" id="admBody"></div>
+      <div class="adm-sheet-wrap" id="admSheetWrap">
+        <div class="adm-sheet-bg" onclick="admSheetClose()"></div>
+        <div class="adm-sheet" id="admSheet"></div>
+      </div>
+    </div>
+    <div class="welcome-overlay" id="welcomeOverlay"></div>
+    <div class="board-overlay" id="boardOverlay"></div>
     <div id="pageFlash"></div>
     <div class="photo-lightbox" id="photoLightbox">
         <img id="lightboxImg" alt="Full-screen photo" />
@@ -6588,6 +6670,300 @@ let flashTimer = null;
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register("lustre-sw.js").catch(() => {});
     }
+
+    // ===== PHASE A: ADMIN + INVITES PROTOTYPE (9 Dec) =====
+    // Demo data only — Phase B (Claude Code) wires the real database.
+    const ADMIN = {
+      tab: "overview",
+      invites: [
+        { id: "inv1", name: "Amara Chen", role: "Model", email: "amara.c@example.com", handle: "@amara.chen", code: "AMRA-7K2P", state: "opened", days: 2, img: null, note: "Amara — loved your Soho set. We've built your profile already; come and claim it. — Michael" },
+        { id: "inv2", name: "Ruby Hart", role: "Model · Adult Creator", email: "ruby.h@example.com", handle: "@rubyhart", code: "RUBY-3M8Q", state: "sent", days: 0, img: null, note: "Ruby — you'd be a perfect fit for the Roster. Your profile's ready when you are. — Michael" },
+        { id: "inv3", name: "Leo Marchetti", role: "Photographer", email: "leo.m@example.com", handle: "@leomarchetti", code: "LEO-9D4R", state: "created", days: 0, img: null, note: "" },
+        { id: "inv4", name: "Nia Brooks", role: "MUA", email: "nia.b@example.com", handle: "@niabrooks.mua", code: "NIA-5T1W", state: "claimed", days: 4, img: null, note: "" },
+        { id: "inv5", name: "Sofia Reyes", role: "Model", email: "sofia.r@example.com", handle: "@sofiareyes", code: "SOFI-6B7N", state: "live", days: 9, img: null, note: "" }
+      ],
+      boards: [
+        { id: "bd1", title: "Soho Night Editorial", note: "Neon, wet streets, one model, one photographer. Shooting late January.", creatorIds: ["sienna", "elena"], pack: true },
+        { id: "bd2", title: "Studio Whites — Beauty", note: "Clean beauty series for a skincare brand pitch.", creatorIds: ["elena", "maya"], pack: false }
+      ],
+      enquiries: [
+        { id: "en1", creator: "Elena Moretti", from: "Brand — confidential", detail: "Sun 13 Dec · Booking SFW promo sets", state: "New" },
+        { id: "en2", creator: "Sienna Sol", from: "Private client", detail: "Sat 20 Dec · Duo set enquiry", state: "Replied" },
+        { id: "en3", creator: "Julian Vance", from: "Agency — Soho", detail: "January · Editorial day rate", state: "Confirmed" }
+      ],
+      templates: [
+        { name: "Intro — model", body: "Hi {{first_name}} — I run Lustre, a London creative directory. We're building our founding roster and I'd love you on it. I've already made your profile — one tap to claim it: {{invite_link}} — Michael" },
+        { name: "Proposal — shoot", body: "Hi {{first_name}} — proposal for {{shoot_date}}: {{shoot_detail}}. Mood board here: {{board_link}}. Rate and details inside. — Michael" },
+        { name: "Mood board share", body: "Hi {{first_name}} — put this together thinking of you: {{board_link}}. If the vibe fits, your Lustre profile is ready: {{invite_link}}" },
+        { name: "Follow-up (3 days)", body: "Hi {{first_name}} — quick nudge, your Lustre profile is still waiting: {{invite_link}}. Two minutes to claim. — Michael" }
+      ],
+      activity: [
+        { action: "Invite opened — Amara Chen", by: "System", at: "Today 11:02" },
+        { action: "Sofia Reyes went live (Founding Roster)", by: "Sofia", at: "Yesterday" },
+        { action: "Invite sent — Ruby Hart", by: "Michael", at: "Today 09:41" },
+        { action: "Enquiry replied — Sienna Sol", by: "Michael", at: "Yesterday" },
+        { action: "Mood board created — Soho Night Editorial", by: "Michael", at: "Mon" }
+      ]
+    };
+    function creatorAdmin(c) {
+      if (!c._adm) c._adm = { state: "live", founding: ["sienna", "valentina", "elena", "sofia"].includes(c.id), consentBy: "Michael", consentAt: "9 Dec 2026" };
+      return c._adm;
+    }
+    function admLog(action) { ADMIN.activity.unshift({ action, by: "Michael", at: "Just now" }); }
+    function admInitials(name) { return name.split(" ").map(w => w[0]).slice(0, 2).join(""); }
+    function openAdmin() { document.getElementById("adminOverlay").classList.add("open"); admRender(); }
+    function closeAdmin() { document.getElementById("adminOverlay").classList.remove("open"); admSheetClose(); }
+    function admTab(tab) { ADMIN.tab = tab; admRender(); }
+    function admSheetOpen(html) { document.getElementById("admSheet").innerHTML = html; document.getElementById("admSheetWrap").classList.add("open"); }
+    function admSheetClose() { const w = document.getElementById("admSheetWrap"); if (w) w.classList.remove("open"); }
+    const ADM_TABS = [["overview", "Overview"], ["roster", "Roster"], ["invites", "Invites"], ["pipeline", "Pipeline"], ["outreach", "Outreach"], ["boards", "Boards"], ["enquiries", "Enquiries"], ["activity", "Activity"]];
+    function admRender() {
+      document.getElementById("admTabs").innerHTML = ADM_TABS.map(([k, l]) => `<button class="adm-tab ${ADMIN.tab === k ? "active" : ""}" onclick="admTab('${k}')">${l}</button>`).join("");
+      const body = document.getElementById("admBody");
+      body.innerHTML = ({ overview: admOverview, roster: admRoster, invites: admInvites, pipeline: admPipeline, outreach: admOutreach, boards: admBoards, enquiries: admEnquiries, activity: admActivity })[ADMIN.tab]();
+      body.scrollTop = 0;
+    }
+    function admOverview() {
+      const live = state.creators.filter(c => creatorAdmin(c).state === "live").length;
+      const drafts = state.creators.filter(c => creatorAdmin(c).state === "draft").length;
+      const openInv = ADMIN.invites.filter(i => ["created", "sent", "opened"].includes(i.state)).length;
+      const nudges = ADMIN.invites.filter(i => i.state === "opened");
+      return `<div class="adm-stats">
+        <div class="adm-stat"><b>${live}</b><span>Creators live</span></div>
+        <div class="adm-stat"><b>${drafts}</b><span>Drafts</span></div>
+        <div class="adm-stat"><b>${openInv}</b><span>Invites outstanding</span></div>
+        <div class="adm-stat"><b>${ADMIN.enquiries.filter(e => e.state === "New").length}</b><span>New enquiries</span></div>
+      </div>
+      <div class="adm-h">Needs a nudge</div>
+      ${nudges.length ? nudges.map(i => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name">${i.name}</div><div class="adm-row-sub">Opened ${i.days}d ago · not claimed yet</div></div><button class="adm-btn small" onclick="admNudge('${i.id}')">Nudge</button></div>`).join("") : '<p class="adm-note">Nobody waiting. Good pipeline hygiene.</p>'}
+      <div class="adm-h">Founding Roster</div>
+      <p class="adm-note">${state.creators.filter(c => creatorAdmin(c).founding).length} of 20 founding places taken. Founding members keep the mark permanently.</p>`;
+    }
+    function admFlagsHtml(c) {
+      const a = creatorAdmin(c);
+      return `<span class="adm-flag ${c.sealed ? "on" : ""}">Verified</span><span class="adm-flag ${c.crowned ? "on" : ""}">Crown</span><span class="adm-flag ${c.roster ? "on" : ""}">Lustre Roster</span><span class="adm-flag ${a.founding ? "on" : ""}">Founding</span><span class="adm-flag ${c.adult ? "on" : ""}">18+</span>`;
+    }
+    function admRoster() {
+      return `<button class="adm-btn" style="width:100%" onclick="admAddPerson()">+ Add a person manually</button>
+      <div class="adm-h">Roster (${state.creators.length})</div>
+      ${state.creators.map(c => { const a = creatorAdmin(c); return `<div class="adm-row"><img src="${c.photos[0]}" alt="" /><div class="adm-row-main"><div class="adm-row-name">${c.name}</div><div class="adm-row-sub">${c.handle} · ${c.neighbourhood}</div><div>${admFlagsHtml(c)}</div></div><span class="adm-pill ${a.state}">${a.state}</span><button class="adm-btn small ghost" onclick="admEditCreator('${c.id}')">Edit</button></div>`; }).join("")}`;
+    }
+    function admEditCreator(id) {
+      const c = state.creators.find(x => x.id === id); if (!c) return;
+      const a = creatorAdmin(c);
+      const tog = (key, label, val) => `<button class="adm-flag ${val ? "on" : ""}" style="cursor:pointer;font-size:12px;padding:8px 12px" onclick="admToggleFlag('${id}','${key}',this)">${label}</button>`;
+      admSheetOpen(`<div class="sheet-handle"></div><h3>${c.name}</h3>
+      <div class="adm-field"><label>Rate</label><input id="aeRate" value="${c.rate}" /></div>
+      <div class="adm-field"><label>Neighbourhood</label><input id="aeHood" value="${c.neighbourhood}" /></div>
+      <div class="adm-field"><label>Instagram handle</label><input id="aeHandle" value="${c.handle}" /></div>
+      <div class="adm-field"><label>Profile state</label><select id="aeState"><option value="live" ${a.state === "live" ? "selected" : ""}>Live</option><option value="draft" ${a.state === "draft" ? "selected" : ""}>Draft (hidden)</option></select></div>
+      <div class="adm-field"><label>Marks & flags</label><div>${tog("sealed", "Verified", c.sealed)}${tog("crowned", "Crown", c.crowned)}${tog("roster", "Lustre Roster", c.roster)}${tog("founding", "Founding", a.founding)}${tog("adult", "18+", c.adult)}</div></div>
+      <p class="adm-note">Consent recorded by ${a.consentBy} · ${a.consentAt} — this person agreed to be listed.</p>
+      <div class="adm-actions"><button class="adm-btn" onclick="admSaveCreator('${id}')">Save changes</button><button class="adm-btn ghost" onclick="admPreviewCreator('${id}')">View as public</button></div>`);
+    }
+    function admToggleFlag(id, key, el) {
+      const c = state.creators.find(x => x.id === id); const a = creatorAdmin(c);
+      if (key === "founding") a.founding = !a.founding; else c[key] = !c[key];
+      el.classList.toggle("on");
+    }
+    function admSaveCreator(id) {
+      const c = state.creators.find(x => x.id === id); const a = creatorAdmin(c);
+      c.rate = document.getElementById("aeRate").value;
+      c.neighbourhood = document.getElementById("aeHood").value;
+      c.handle = document.getElementById("aeHandle").value;
+      a.state = document.getElementById("aeState").value;
+      admLog(`Profile edited — ${c.name}`); admSheetClose(); admRender(); showToast("Saved — " + c.name);
+    }
+    function admPreviewCreator(id) { admSheetClose(); closeAdmin(); setTimeout(() => openProfile(id, "feed"), 480); }
+    function admAddPerson() {
+      admSheetOpen(`<div class="sheet-handle"></div><h3>Add a person</h3>
+      <div class="adm-field"><label>Full name</label><input id="apName" placeholder="e.g. Amara Chen" /></div>
+      <div class="adm-field"><label>Role</label><input id="apRole" placeholder="Model / Photographer / MUA…" /></div>
+      <div class="adm-field"><label>Instagram handle</label><input id="apIg" placeholder="@handle" /></div>
+      <div class="adm-field"><label>Email (for the invite)</label><input id="apEmail" placeholder="name@example.com" /></div>
+      <div class="adm-field"><label>Neighbourhood</label><input id="apHood" placeholder="Soho, London" /></div>
+      <label class="adm-check"><input type="checkbox" id="apConsent" /><span><b>Consent:</b> this person has agreed to be listed on Lustre. Recorded with your name and today's date.</span></label>
+      <div class="adm-actions"><button class="adm-btn" onclick="admSavePerson()">Create draft profile</button><button class="adm-btn ghost" onclick="admSheetClose()">Cancel</button></div>`);
+    }
+    function admSavePerson() {
+      const name = document.getElementById("apName").value.trim();
+      if (!name) { showToast("Add a name first"); return; }
+      if (!document.getElementById("apConsent").checked) { showToast("Consent is required to add someone"); return; }
+      const base = deepClone(state.creators[0]);
+      const id = name.toLowerCase().replace(/[^a-z]+/g, "-") + "-" + Math.floor(Math.random() * 900 + 100);
+      const ig = document.getElementById("apIg").value.trim();
+      Object.assign(base, { id, name, handle: ig || "@" + name.split(" ")[0].toLowerCase(), neighbourhood: document.getElementById("apHood").value || "London", tagline: document.getElementById("apRole").value || "Creator", sealed: false, crowned: false, roster: false, adult: false });
+      base._adm = { state: "draft", founding: false, consentBy: "Michael", consentAt: "9 Dec 2026" };
+      state.creators.unshift(base);
+      admLog(`Profile created (draft) — ${name}`); admSheetClose(); admRender(); showToast("Draft created — " + name);
+    }
+    function admInviteLink(i) { return `lustre.app/welcome/${i.name.split(" ")[0].toLowerCase()}?c=${i.code}`; }
+    function admInvites() {
+      return `<button class="adm-btn" style="width:100%" onclick="admNewInvite()">+ New invite</button>
+      <div class="adm-h">Invites (${ADMIN.invites.length}) · expire after 14 days</div>
+      ${ADMIN.invites.map(i => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name">${i.name}</div><div class="adm-row-sub">${i.role} · ${i.handle}</div></div><span class="adm-pill ${i.state}">${i.state}</span><button class="adm-btn small ghost" onclick="admInviteDetail('${i.id}')">Open</button></div>`).join("")}`;
+    }
+    function admNewInvite() {
+      admSheetOpen(`<div class="sheet-handle"></div><h3>New invite</h3>
+      <div class="adm-field"><label>Name</label><input id="aiName" placeholder="Full name" /></div>
+      <div class="adm-field"><label>Role</label><input id="aiRole" placeholder="Model / Photographer…" /></div>
+      <div class="adm-field"><label>Email</label><input id="aiEmail" placeholder="name@example.com" /></div>
+      <div class="adm-field"><label>Personal note (shows on their welcome page)</label><textarea id="aiNote" rows="3" placeholder="One or two lines, in your voice…"></textarea></div>
+      <div class="adm-actions"><button class="adm-btn" onclick="admSaveInvite()">Create invite</button><button class="adm-btn ghost" onclick="admSheetClose()">Cancel</button></div>`);
+    }
+    function admSaveInvite() {
+      const name = document.getElementById("aiName").value.trim();
+      if (!name) { showToast("Add a name first"); return; }
+      const code = name.split(" ")[0].toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      ADMIN.invites.unshift({ id: "inv" + Date.now(), name, role: document.getElementById("aiRole").value || "Creator", email: document.getElementById("aiEmail").value, handle: "", code, state: "created", days: 0, img: null, note: document.getElementById("aiNote").value });
+      admLog(`Invite created — ${name}`); admSheetClose(); admRender(); showToast("Invite created");
+    }
+    function admInviteDetail(id) {
+      const i = ADMIN.invites.find(x => x.id === id); if (!i) return;
+      admSheetOpen(`<div class="sheet-handle"></div><h3>${i.name}</h3>
+      <p class="adm-note">${i.role} · ${i.email || "no email"} · state: <b>${i.state}</b> · expires in ${Math.max(0, 14 - i.days)} days</p>
+      <div class="adm-h" style="margin-top:14px">Invite link</div><div class="adm-link">${admInviteLink(i)}</div>
+      <canvas class="adm-qr" id="admQr" width="200" height="200"></canvas>
+      <p class="adm-note" style="text-align:center">Prototype QR pattern — real scannable codes arrive in Phase B.</p>
+      <div class="adm-actions">
+        <button class="adm-btn small" onclick="admCopyInvite('${i.id}')">Copy link</button>
+        <button class="adm-btn small ghost" onclick="admSendInvite('${i.id}')">Send by email</button>
+        <button class="adm-btn small ghost" onclick="openWelcome('${i.id}')">Preview welcome page</button>
+      </div>`);
+      requestAnimationFrame(() => admDrawQr(document.getElementById("admQr"), i.code));
+    }
+    function admCopyInvite(id) { const i = ADMIN.invites.find(x => x.id === id); if (navigator.clipboard) navigator.clipboard.writeText("https://" + admInviteLink(i)).catch(() => {}); showToast("Invite link copied"); }
+    function admSendInvite(id) { const i = ADMIN.invites.find(x => x.id === id); if (i.state === "created") i.state = "sent"; admLog(`Invite sent — ${i.name}`); admSheetClose(); admRender(); showToast("Invite email sent (prototype)"); }
+    function admNudge(id) { const i = ADMIN.invites.find(x => x.id === id); admLog(`Nudge sent — ${i.name}`); showToast("Follow-up template sent (prototype)"); admRender(); }
+    function admDrawQr(cv, text) {
+      if (!cv) return; const ctx = cv.getContext("2d"); const N = 25, S = cv.width / N;
+      let seed = 7; for (const ch of text) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+      const rnd = () => { seed = (seed * 1103515245 + 12345) >>> 0; return seed / 4294967296; };
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.fillStyle = "#14101d";
+      const finder = (x, y) => { ctx.fillRect(x * S, y * S, 7 * S, 7 * S); ctx.fillStyle = "#fff"; ctx.fillRect((x + 1) * S, (y + 1) * S, 5 * S, 5 * S); ctx.fillStyle = "#14101d"; ctx.fillRect((x + 2) * S, (y + 2) * S, 3 * S, 3 * S); };
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const inF = (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9); if (!inF && rnd() > 0.52) ctx.fillRect(x * S, y * S, S, S); }
+      finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+    }
+    function admPipeline() {
+      const cols = [["created", "Created"], ["sent", "Sent"], ["opened", "Opened"], ["claimed", "Claimed"], ["live", "Live"]];
+      return cols.map(([k, l]) => `<div class="adm-h">${l}</div>` + (ADMIN.invites.filter(i => i.state === k).map(i => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name">${i.name}</div><div class="adm-row-sub">${i.role} · ${i.days}d in this stage</div></div>${k === "opened" ? `<button class="adm-btn small" onclick="admNudge('${i.id}')">Nudge</button>` : ""}</div>`).join("") || '<p class="adm-note">Empty.</p>')).join("");
+    }
+    function admOutreach() {
+      const prospects = ADMIN.invites.filter(i => i.state !== "live");
+      return `<div class="adm-h">Prospects (outside the app)</div>
+      ${prospects.map(i => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name">${i.name}</div><div class="adm-row-sub">${i.handle || i.email} · invite ${i.state}</div></div><button class="adm-btn small ghost" onclick="admInviteDetail('${i.id}')">Reach out</button></div>`).join("")}
+      <div class="adm-h">Templates — your voice, reusable</div>
+      ${ADMIN.templates.map((t, ix) => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name">${t.name}</div><div class="adm-row-sub">${t.body.slice(0, 90)}…</div></div><button class="adm-btn small ghost" onclick="admTemplate(${ix})">View</button></div>`).join("")}`;
+    }
+    function admTemplate(ix) {
+      const t = ADMIN.templates[ix];
+      admSheetOpen(`<div class="sheet-handle"></div><h3>${t.name}</h3><p style="font-size:14.5px;line-height:1.65">${t.body}</p><p class="adm-note">Variables like {{first_name}} and {{invite_link}} fill automatically per person.</p><div class="adm-actions"><button class="adm-btn small" onclick="showToast('Template copied')">Copy template</button></div>`);
+    }
+    function admBoards() {
+      return `<button class="adm-btn" style="width:100%" onclick="showToast('Board builder arrives in Phase B — sample boards below')">+ New mood board</button>
+      <div class="adm-h">Boards & pitch packs</div>
+      ${ADMIN.boards.map(b => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name">${b.title}</div><div class="adm-row-sub">${b.note}</div><div>${b.pack ? '<span class="adm-flag on">Pitch pack</span>' : '<span class="adm-flag">Board only</span>'}</div></div><button class="adm-btn small ghost" onclick="openBoard('${b.id}')">Public page</button></div>`).join("")}
+      <p class="adm-note">Public pages open for anyone with the link — no login. That's how outreach reaches people outside the app.</p>`;
+    }
+    function openBoard(id) {
+      const b = ADMIN.boards.find(x => x.id === id); if (!b) return;
+      const photos = b.creatorIds.flatMap(cid => { const c = state.creators.find(x => x.id === cid); return c ? c.photos.slice(0, 3) : []; }).slice(0, 6);
+      document.getElementById("boardOverlay").innerHTML = `
+      <div style="padding:calc(18px + var(--sat,0px)) 18px 8px;display:flex;align-items:center"><span style="font:600 11px -apple-system;letter-spacing:.18em;color:#eec25e">LUSTRE · MOOD BOARD</span><button class="adm-close" style="margin-left:auto" onclick="document.getElementById('boardOverlay').classList.remove('open')">✕</button></div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:31px;padding:0 18px;margin:6px 0">${b.title}</h2>
+      <p style="padding:0 18px;font-size:14.5px;line-height:1.6;color:rgba(242,237,230,.75)">${b.note}</p>
+      <div class="board-grid">${photos.map(p => `<img src="${p}" alt="" />`).join("")}</div>
+      <div style="padding:20px 18px calc(30px + var(--sab,0px))"><button class="adm-btn" style="width:100%" onclick="showToast('In the live system this opens the proposal')">Interested? View the proposal</button>
+      <p class="adm-note" style="text-align:center;margin-top:10px">Shared by Michael · Lustre, London</p></div>`;
+      document.getElementById("boardOverlay").classList.add("open");
+    }
+    function admEnquiries() {
+      return `<div class="adm-h">Enquiries (bookings, pre-Stripe)</div>
+      ${ADMIN.enquiries.map(e => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name">${e.creator}</div><div class="adm-row-sub">${e.from} · ${e.detail}</div></div><span class="adm-pill ${e.state === "New" ? "draft" : e.state === "Confirmed" ? "live" : "sent"}">${e.state}</span><button class="adm-btn small ghost" onclick="admCycleEnquiry('${e.id}')">Advance</button></div>`).join("")}
+      <p class="adm-note">No payments are taken yet. When Stripe is connected, “Confirmed” gains a payment step — nothing else changes.</p>`;
+    }
+    function admCycleEnquiry(id) {
+      const e = ADMIN.enquiries.find(x => x.id === id); const order = ["New", "Replied", "Confirmed", "Done"];
+      e.state = order[Math.min(order.indexOf(e.state) + 1, 3)]; admLog(`Enquiry ${e.state.toLowerCase()} — ${e.creator}`); admRender();
+    }
+    function admActivity() {
+      return `<div class="adm-h">Activity — both partners see everything</div>
+      ${ADMIN.activity.map(a => `<div class="adm-row"><div class="adm-row-main"><div class="adm-row-name" style="font-size:13.5px">${a.action}</div><div class="adm-row-sub">${a.by} · ${a.at}</div></div></div>`).join("")}`;
+    }
+    // ===== WELCOME + CLAIM (what the invited person sees) =====
+    let WL = { invite: null, step: 0 };
+    function openWelcome(inviteId) {
+      const i = ADMIN.invites.find(x => x.id === inviteId); if (!i) return;
+      WL = { invite: i, step: 0 };
+      if (i.state === "sent") { i.state = "opened"; }
+      renderWelcome();
+      document.getElementById("welcomeOverlay").classList.add("open");
+    }
+    function closeWelcome() { document.getElementById("welcomeOverlay").classList.remove("open"); if (document.getElementById("adminOverlay").classList.contains("open")) admRender(); }
+    function welcomeImg(i) { return i.img || uUrl("photo-1534528741775-53994a69daeb"); }
+    function renderWelcome() {
+      const i = WL.invite; const first = i.name.split(" ")[0];
+      const ov = document.getElementById("welcomeOverlay");
+      if (WL.step === 0) {
+        ov.innerHTML = `<div class="welcome-hero"><img src="${welcomeImg(i)}" alt="" /></div>
+        <div class="welcome-body">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M12.5 41 V22.5 a11.5 11.5 0 0 1 23 0 V41" stroke="#eec25e" stroke-width="3" stroke-linecap="round"/><path d="M7 44.5 H41" stroke="#eec25e" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="3.6" fill="#eec25e"/></svg>
+          <h1>Welcome, ${first}.</h1>
+          <p class="welcome-note">“${i.note || "You've been invited to join Lustre — London's creative directory. Your profile is already built. Come and claim it."}”</p>
+          <p style="font-size:13px;color:rgba(246,241,231,.55);margin:14px 0 20px">Invited by Michael · Lustre Roster, London</p>
+          <button class="adm-btn" style="width:100%;padding:15px" onclick="WL.step=1;renderWelcome()">See my profile</button>
+          <button class="adm-btn ghost" style="width:100%;margin-top:9px" onclick="closeWelcome()">Not now</button>
+        </div>`;
+      } else if (WL.step === 1) {
+        ov.innerHTML = `<div style="padding:calc(20px + var(--sat,0px)) 24px 0"><span style="font:600 11px -apple-system;letter-spacing:.16em;color:#eec25e">STEP 1 OF 3 · YOUR PROFILE IS READY</span>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;margin:10px 0">This is how London sees you.</h1></div>
+        <div style="margin:8px 24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden">
+          <img src="${welcomeImg(i)}" style="width:100%;height:220px;object-fit:cover" alt="" />
+          <div style="padding:14px 16px"><div style="font-family:'Cormorant Garamond',serif;font-size:24px">${i.name}</div>
+          <div style="font-size:12.5px;color:rgba(246,241,231,.6)">${i.role} · ${i.handle || ""} · London</div>
+          <p style="font-size:13px;color:rgba(246,241,231,.55);margin-top:8px">Photos, rate and details were prepared by the Lustre team. You can change everything once it's yours.</p></div>
+        </div>
+        <div style="padding:16px 24px"><button class="adm-btn" style="width:100%;padding:15px" onclick="WL.step=2;renderWelcome()">Claim this profile</button>
+        <button class="adm-btn ghost" style="width:100%;margin-top:9px" onclick="WL.step=0;renderWelcome()">Back</button></div>`;
+      } else if (WL.step === 2) {
+        ov.innerHTML = `<div style="padding:calc(20px + var(--sat,0px)) 24px 0"><span style="font:600 11px -apple-system;letter-spacing:.16em;color:#eec25e">STEP 2 OF 3 · MAKE IT YOURS</span>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;margin:10px 0">Two quick confirmations.</h1></div>
+        <div style="padding:6px 24px">
+          <div class="adm-field"><label>Your email</label><input value="${i.email}" /></div>
+          <div class="adm-field"><label>Set a password</label><input type="password" value="prototype" /></div>
+          <label class="adm-check"><input type="checkbox" checked /><span>The profile details are mine to edit, and I'm happy to be listed on Lustre.</span></label>
+        </div>
+        <div style="padding:16px 24px"><button class="adm-btn" style="width:100%;padding:15px" onclick="finishClaim()">Claim & go live</button></div>`;
+      } else {
+        ov.innerHTML = `<div style="padding:calc(46px + var(--sat,0px)) 30px;text-align:center">
+        <svg width="54" height="54" viewBox="0 0 48 48" fill="none"><path d="M12.5 41 V22.5 a11.5 11.5 0 0 1 23 0 V41" stroke="#eec25e" stroke-width="3" stroke-linecap="round"/><path d="M7 44.5 H41" stroke="#eec25e" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="3.6" fill="#eec25e"/></svg>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;margin:16px 0 8px">You're live, ${first}.</h1>
+        <p style="font-size:15px;line-height:1.6;color:rgba(246,241,231,.75)">Welcome to the Founding Roster — one of only twenty places. Your welcome card is on its way to your email, ready to share.</p>
+        <button class="adm-btn" style="width:100%;padding:15px;margin-top:22px" onclick="closeWelcome()">View my profile</button></div>`;
+      }
+    }
+    function finishClaim() {
+      const i = WL.invite; i.state = "live";
+      if (!state.creators.some(c => c.name === i.name)) {
+        const base = deepClone(state.creators[0]);
+        Object.assign(base, { id: "c-" + i.code.toLowerCase(), name: i.name, handle: i.handle || "@" + i.name.split(" ")[0].toLowerCase(), sealed: false, crowned: false, roster: false, adult: false, photos: [welcomeImg(i), ...base.photos.slice(1, 3)] });
+        base._adm = { state: "live", founding: true, consentBy: i.name + " (claimed)", consentAt: "9 Dec 2026" };
+        state.creators.unshift(base);
+      }
+      admLog(`Profile claimed & live — ${i.name}`);
+      WL.step = 3; renderWelcome();
+    }
+    // Admin entry point in the app header (prototype).
+    (function () {
+      const ha = document.getElementById("headerActions");
+      if (ha && !document.getElementById("admEntryBtn")) {
+        const b = document.createElement("button");
+        b.id = "admEntryBtn"; b.className = "adm-entry"; b.textContent = "Admin";
+        b.addEventListener("click", openAdmin);
+        ha.appendChild(b);
+      }
+    })();
+
   </script>
 </body>
 </html>
