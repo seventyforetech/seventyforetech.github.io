@@ -1,10 +1,17 @@
 // Lustre service worker (9 Dec): the installed app must boot instantly
 // and never sit on a blank screen waiting for the network. Cache-first
 // for same-origin files, refreshed in the background on every fetch.
-const CACHE = "lustre-v24-9dec-selfservice";
+const CACHE = "lustre-v25-9dec-swfix";
 const CORE = ["lustre.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // Cache each core file individually: one missing file (e.g. an icon
+  // that has not been uploaded yet) must never block the whole install
+  // (cache.addAll rejects all-or-nothing — that silently killed v24).
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => null))))
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
