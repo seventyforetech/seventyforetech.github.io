@@ -98,13 +98,15 @@
     }
 
     .app-shell {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
       --ambient: 10 9 12;
       --ambient-raw: 130 120 140;
-      position: relative;
+      position: absolute;
+      inset: 0;
+      margin: auto;
       transition: background-color 1.8s ease;
       width: 100%;
-      height: 100%;
-      height: 100dvh;
       max-width: 480px;
       background: var(--bg-app);
       overflow: hidden;
@@ -114,6 +116,9 @@
 
     @media (min-width: 461px) {
       .app-shell {
+        position: relative;
+        inset: auto;
+        margin: 0;
         width: 393px;
         height: min(852px, 100dvh);
         border-radius: 42px;
@@ -964,7 +969,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px 12px;
+      padding: calc(14px + var(--sat)) 18px 12px;
       background: transparent;
       border-bottom: 1px solid transparent;
       transition: background 0.25s ease, backdrop-filter 0.25s ease, border-color 0.25s ease;
@@ -1024,7 +1029,7 @@
       height: 45dvh;
       min-height: 350px;
       max-height: 410px;
-      margin-top: -64px;
+      margin-top: calc(-64px - var(--sat));
       overflow: hidden;
     }
 
@@ -2398,6 +2403,12 @@
       opacity: 1;
       transform: translate(-50%, 0);
     }
+
+    /* TEMPORARY on-device geometry probe (remove after iPhone fit check) */
+    #probe { position: fixed; left: 8px; bottom: 100px; z-index: 999; font: 10px/1.55 ui-monospace, monospace; color: #fff; background: rgba(0,0,0,0.62); padding: 6px 9px; border-radius: 7px; pointer-events: none; white-space: pre; }
+    #probeDvh { position: fixed; left: -9999px; top: 0; width: 1px; height: 100dvh; visibility: hidden; }
+    #probeSat { position: fixed; left: -9999px; top: 0; width: 1px; height: env(safe-area-inset-top); visibility: hidden; }
+    #probeSab { position: fixed; left: -9999px; bottom: 0; width: 1px; height: env(safe-area-inset-bottom); visibility: hidden; }
   </style>
 </head>
 <body>
@@ -2412,6 +2423,7 @@
     <button class="boot-reload" id="bootReload" onclick="location.reload()">Reload</button>
   </div>
   <div class="phone-stage">
+<div id="probe">measuring…</div><div id="probeDvh"></div><div id="probeSat"></div><div id="probeSab"></div>
     <div class="app-shell" id="appShell">
       <div class="app-toast" id="appToast"></div>
 
@@ -6292,6 +6304,22 @@ let flashTimer = null;
     renderBookingsStrip();
     updateUnreadBadge();
     renderMainTab();
+
+    // TEMPORARY geometry probe — reports real on-device viewport numbers.
+    const __probeTick = () => {
+      const el = document.getElementById("probe");
+      if (!el) return;
+      const shell = document.getElementById("appShell");
+      const r = shell ? shell.getBoundingClientRect() : { bottom: -1, height: -1 };
+      const g = (id) => { const e = document.getElementById(id); return e ? e.offsetHeight : -1; };
+      el.textContent =
+        "ih " + window.innerHeight + "  screen " + screen.height + "\n" +
+        "dvh " + g("probeDvh") + "  shellH " + Math.round(r.height) + "  shellBot " + Math.round(r.bottom) + "\n" +
+        "sat " + g("probeSat") + "  sab " + g("probeSab") + "  dpr " + window.devicePixelRatio + "  standalone " + (navigator.standalone === true);
+    };
+    window.addEventListener("resize", __probeTick);
+    setInterval(__probeTick, 1200);
+    setTimeout(__probeTick, 300);
     window.__lustreBooted = true;
     if (window.__bootTimer) clearTimeout(window.__bootTimer);
     const __bootSplash = document.getElementById("bootSplash");
