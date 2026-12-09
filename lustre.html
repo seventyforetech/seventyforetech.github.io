@@ -71,6 +71,7 @@
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
       overflow: clip;
+      transition: background-color 1.8s ease;
     }
 
     /* Boot splash (9 Dec): branded first paint while a cold standalone
@@ -86,7 +87,7 @@
       position: fixed;
       inset: 0;
       width: 100%;
-      height: 100dvh;
+      transition: background-color 1.8s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -101,7 +102,7 @@
       position: relative;
       transition: background-color 1.8s ease;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       max-width: 430px;
       background: var(--bg-app);
       overflow: hidden;
@@ -4355,6 +4356,15 @@
     function setThemeColor(color) {
       const meta = document.getElementById("metaThemeColor");
       if (meta && color) meta.setAttribute("content", color);
+      // Paint the root as well (Michael, 9 Dec 11:31): if a webview
+      // reports a viewport shorter than the physical screen, the strip
+      // below the app must wear the room's colour, never stage black.
+      if (color) {
+        document.documentElement.style.backgroundColor = color;
+        document.body.style.backgroundColor = color;
+        const stage = document.querySelector(".phone-stage");
+        if (stage) stage.style.backgroundColor = color;
+      }
     }
     function applyAmbient(rgb) {
       const shell = document.getElementById("appShell");
