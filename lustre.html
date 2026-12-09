@@ -1117,6 +1117,13 @@
        NAME centres exactly; the crown hangs off its right end. */
     .crown-slot { width: 0; flex: none; position: relative; overflow: visible; }
     .crown-slot .crown-mark { position: absolute; left: 9px; top: -5px; margin-left: 0; transform: rotate(-7deg); }
+    .badge-unit { position: relative; display: inline-flex; margin-left: 7px; vertical-align: -2px; }
+    .badge-unit .crown-mark { position: absolute; top: -9px; right: -8px; margin-left: 0; transform: rotate(14deg); z-index: 2; }
+    .badge-unit .crown-mark svg { width: 13px; height: 13px; }
+    .crown-slot .badge-unit { position: absolute; left: 10px; top: 5px; margin-left: 0; }
+    .crown-slot .badge-unit .crown-mark { left: auto; top: -9px; }
+    .crown-slot .badge-unit .ember-seal .seal-badge-svg { width: 25px; height: 25px; }
+    .card-name-serif .badge-unit .ember-seal .seal-badge-svg { width: 16px; height: 16px; }
 
     /* Atmosphere name treatments — the pack, felt on the name itself. */
     .profile-overlay[data-vibe="heat"] .apple-display-name { text-shadow: 0 0 26px rgba(255, 110, 70, 0.5), 0 6px 28px rgba(0, 0, 0, 0.35); }
@@ -3594,6 +3601,14 @@
       if (!c.crowned) return "";
       return `<span class="crown-mark" role="button" tabindex="0" title="The Crown — tap to learn more" onclick="event.stopPropagation(); openCrownModal('${c.id}')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8.2 7.6 12 12 5.2 16.4 12 21 8.2l-1.5 9.3a1.9 1.9 0 0 1-1.9 1.6H6.4a1.9 1.9 0 0 1-1.9-1.6L3 8.2z"/></svg></span>`;
     }
+    // Name marks (Michael, 9 Dec 13:14): the Verified badge lives next
+    // to the name — the universal pattern — and a Crowned creator's
+    // crown perches on the badge like a little hat. One stacked glyph
+    // for both statuses; each mark still taps open its own modal.
+    function nameMarksHTML(c) {
+      if (c.sealed) return `<span class="badge-unit">${sealBadgeHTML(c)}${c.crowned ? crownMarkHTML(c) : ""}</span>`;
+      return crownMarkHTML(c);
+    }
     // The Crown, explained (Michael, 8 Dec): heavy genuine engagement earns it;
     // it unlocks the living photo, hand-animated by Michael via Muse.
     function openCrownModal(creatorId) {
@@ -3662,12 +3677,12 @@
             <div class="creator-card-wash" id="card-wash-${c.id}" style="background:${washBg};"></div>
 
             <div class="creator-card-top">
-              ${c.sealed ? `<span class="glass-chip glass-chip-verified">${sealBadgeHTML(c)}</span>` : `<span class="glass-chip">${isAdult ? "18+ Verified · SFW" : "Verified"}</span>`}
+              ${c.sealed ? `<span></span>` : `<span class="glass-chip">${isAdult ? "18+ Verified · SFW" : "Verified"}</span>`}
               <span class="glass-chip glass-chip-price">${escapeHtml(c.rate)}</span>
             </div>
 
             <div class="creator-card-bottom">
-              <div class="card-name-serif">${escapeHtml(c.name)}${crownMarkHTML(c)}</div>
+              <div class="card-name-serif">${escapeHtml(c.name)}${nameMarksHTML(c)}</div>
               <div class="card-role-loc">${escapeHtml(c.roles.join(" · "))} · ${escapeHtml(c.neighbourhood)}${c.vibe ? ` · <span class="vibe-emoji-sm">${c.vibe}</span>` : ""}</div>
               <div class="card-footer-row">
                 <span class="card-trust">${escapeHtml(c.shortTrust)}</span>
@@ -4260,13 +4275,10 @@
         <div class="hero-fade-bridge" id="heroFadeBridge"></div>
 
         <div class="apple-identity-overlap">
-          <h1 class="apple-display-name"><span class="name-text">${escapeHtml(c.name)}</span><span class="crown-slot">${crownMarkHTML(c)}</span></h1>
+          <h1 class="apple-display-name"><span class="name-text">${escapeHtml(c.name)}</span><span class="crown-slot">${nameMarksHTML(c)}</span></h1>
           <div class="apple-subline">${escapeHtml(c.roles.join(" · "))} · ${escapeHtml(c.neighbourhood)}</div>
         </div>
-        ${(c.sealed || isAdult) ? `<div class="profile-id-pills">
-          ${c.sealed ? sealBadgeHTML(c) : ""}
-          ${isAdult ? `<button class="id-icon-btn" onclick="openAdultBadgeInfo()" aria-label="18 plus creator — what it means"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>18+</span></button>` : ""}
-        </div>` : ""}
+        ${isAdult ? `<div class="profile-id-pills"><button class="id-icon-btn" onclick="openAdultBadgeInfo()" aria-label="18 plus creator — what it means"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>18+</span></button></div>` : ""}
 
         <div class="apple-action-row">
           <button class="circle-glass-action ${isSaved ? "saved" : ""}" id="shortlistBtn" onclick="toggleShortlist('${c.id}')" aria-label="Shortlist" ${isOwn ? "hidden" : ""}>
