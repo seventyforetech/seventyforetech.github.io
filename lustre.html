@@ -4616,7 +4616,20 @@
     // chrome itself; the app's own crossfades soften the content.
     function setThemeColor(color) {
       const meta = document.getElementById("metaThemeColor");
-      if (meta && color) meta.setAttribute("content", color);
+      // Safari chrome tint (Michael, 9 Dec 13:18): Safari owns its top
+      // and bottom strips and only accepts a COLOUR SUGGESTION from the
+      // page via theme-color. It is unreliable with rgb()/rgba() values,
+      // so the meta always gets a plain hex — the strongest suggestion
+      // the web is allowed to make. The installed app needs none of
+      // this; there the bleed is fully ours.
+      if (meta && color) {
+        let hex = color;
+        if (color.charAt(0) !== "#") {
+          const m = String(color).match(/(\d+)\D+(\d+)\D+(\d+)/);
+          if (m) hex = "#" + [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, "0")).join("");
+        }
+        meta.setAttribute("content", hex);
+      }
       // Paint the root as well (Michael, 9 Dec 11:31): if a webview
       // reports a viewport shorter than the physical screen, the strip
       // below the app must wear the room's colour, never stage black.
