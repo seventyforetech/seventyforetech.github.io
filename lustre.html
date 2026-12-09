@@ -287,7 +287,12 @@
        entirely (Michael, 8 Dec 23:22) — the thread head becomes the top
        of the screen and the messages inherit the reclaimed space. */
     .app-shell.chat-thread-open .app-header,
-    .app-shell.chat-thread-open .bookings-strip-wrap { display: none; }
+    .app-shell.chat-thread-open .bookings-strip-wrap,
+    .app-shell.chat-thread-open .floating-nav-wrap { display: none; }
+
+    /* With the nav gone inside a thread, the composer sits near the true
+       bottom of the screen instead of floating 96px above it. */
+    .app-shell.chat-thread-open .main-viewport.in-chat-thread { padding-bottom: 18px; }
 
     .main-viewport::-webkit-scrollbar {
       display: none;
@@ -535,7 +540,19 @@
       bottom: max(14px, env(safe-area-inset-bottom));
       z-index: 30;
       pointer-events: none;
+      transition: transform 0.38s var(--ease-calm), opacity 0.3s ease;
     }
+
+    /* Auto-hide nav (Michael, 8 Dec 23:57): scrolling down slides the nav
+       away so content gets the full screen; scrolling up (or reaching the
+       top) brings it back. Applies on every main tab — Feed, Creators,
+       Chat list, Drops, Missions — since they all scroll the viewport. */
+    .app-shell.nav-hidden .floating-nav-wrap {
+      transform: translateY(calc(100% + 22px));
+      opacity: 0;
+    }
+    .app-shell.nav-hidden .floating-nav { pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .floating-nav-wrap { transition: none; } }
 
     .floating-nav {
       pointer-events: auto;
@@ -1353,6 +1370,10 @@
       transition: transform 0.38s var(--ease-calm), opacity 0.3s ease;
     }
     .sticky-book-bar.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    /* While any bottom sheet is open (e.g. a measurement detail), the
+       floating Book bar steps aside completely so it can never cover the
+       sheet's content or its bottom Book button (Michael, 8 Dec 23:57). */
+    .app-shell.sheet-open .sticky-book-bar { transform: translateY(90px) !important; opacity: 0 !important; pointer-events: none !important; }
     .sticky-book-bar img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
     .sbb-meta { flex: 1; min-width: 0; }
     .sbb-name { font-size: 13.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2220,7 +2241,7 @@
     .sheet-backdrop {
       position: absolute;
       inset: 0;
-      z-index: 80;
+      z-index: 120;
       background: rgba(0, 0, 0, 0.64);
       backdrop-filter: blur(8px);
       opacity: 0;
@@ -2487,7 +2508,13 @@
       const f = id && PHOTO_FOCUS[id];
       return f ? `object-position: ${f[0]}% ${f[1]}%;` : "";
     }
-    function uUrl(id, w = 960) { const u = PHOTO_DATA[id] || ''; uUrlIdMap.set(u, id); return u; }
+    function uUrl(id, w = 960) {
+      // Standalone build: photos are embedded (PHOTO_DATA) so this single
+      // file works anywhere — Desktop preview and the public phone link.
+      const u = PHOTO_DATA[id] || "";
+      uUrlIdMap.set(u, id);
+      return u;
+    }
 
     // Real-date labels (QC fix 8 Dec): weekday/date strings are generated from
     // the actual calendar at runtime — never hand-typed (they were 2024's).
@@ -3178,8 +3205,9 @@
     }
 
     function switchTab(tab) {
+      document.getElementById("appShell").classList.remove("nav-hidden");
       state.activeTab = tab;
-      if (tab !== "chat") state.activeChatId = null;
+      if (tab !== "chat") { state.activeChatId = null; state.activeGroupId = null; }
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tab);
       });
@@ -3190,7 +3218,7 @@
       persistState();
       const vp = document.getElementById("mainViewport");
       vp.scrollTop = 0;
-      const inThread = state.activeTab === "chat" && Boolean(state.activeChatId);
+      const inThread = state.activeTab === "chat" && Boolean(state.activeChatId || state.activeGroupId);
       vp.classList.toggle("in-chat-thread", inThread);
       document.getElementById("appShell").classList.toggle("chat-thread-open", inThread);
       if (state.activeTab === "feed") renderFeedTab(vp);
@@ -4387,6 +4415,24 @@
       mvEl.addEventListener("scroll", () => {
         if (tick) return; tick = true;
         requestAnimationFrame(() => { tick = false; updateFeedAmbient(); updateCreatorsAmbient(); });
+      }, { passive: true });
+    })();
+
+    // Auto-hide bottom nav on scroll-down, reveal on scroll-up / at top.
+    (() => {
+      const mvEl = document.getElementById("mainViewport");
+      const shell = document.getElementById("appShell");
+      let lastY = 0, tick = false;
+      mvEl.addEventListener("scroll", () => {
+        if (tick) return; tick = true;
+        requestAnimationFrame(() => {
+          tick = false;
+          const y = mvEl.scrollTop;
+          if (y < 24) shell.classList.remove("nav-hidden");
+          else if (y > lastY + 6) shell.classList.add("nav-hidden");
+          else if (y < lastY - 6) shell.classList.remove("nav-hidden");
+          lastY = y;
+        });
       }, { passive: true });
     })();
 
@@ -6110,11 +6156,13 @@
     function openSheet(html) {
       document.getElementById("bottomSheet").innerHTML = html;
       document.getElementById("sheetBackdrop").classList.add("open");
+      document.getElementById("appShell").classList.add("sheet-open");
       hydrateVerifiedAccents();
     }
 
     function closeSheet() {
       document.getElementById("sheetBackdrop").classList.remove("open");
+      document.getElementById("appShell").classList.remove("sheet-open");
     }
 
     function handleBackdropClick(e) {
