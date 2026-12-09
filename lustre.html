@@ -813,13 +813,24 @@
        Abstract light only — heat is warm air, never fire: no sparkles, no embers. */
     .fx-mote { position: absolute; border-radius: 50%; opacity: 0; will-change: transform, opacity; animation-duration: var(--fx-dur, 5.5s); animation-timing-function: linear; animation-fill-mode: both; }
     .fx-mote.fixed { position: fixed; z-index: 900; }
-    .fx-mote.heat { width: 10px; height: 22px; background: radial-gradient(ellipse 60% 50% at 50% 68%, rgba(255,178,105,0.9), rgba(255,122,58,0.38) 48%, rgba(255,92,40,0) 72%); filter: blur(3px); mix-blend-mode: screen; animation-name: fxHeat; }
-    .fx-mote.heat.rose { background: radial-gradient(ellipse 60% 50% at 50% 68%, rgba(255,158,182,0.85), rgba(255,96,138,0.34) 48%, rgba(255,80,120,0) 72%); }
-    .fx-mote.gold { width: 11px; height: 11px; background: radial-gradient(circle, rgba(255,230,155,0.75), rgba(238,194,94,0) 70%); filter: blur(1px); animation-name: fxGold; }
-    .fx-mote.leaf { width: 10px; height: 13px; border-radius: 60% 40% 60% 40%; background: radial-gradient(circle at 35% 35%, rgba(158,235,158,0.7), rgba(62,166,94,0.18) 75%); animation-name: fxLeaf; }
-    .fx-mote.water { width: 9px; height: 9px; background: radial-gradient(circle at 35% 28%, rgba(225,245,255,0.95), rgba(150,200,255,0.35) 45%, rgba(90,150,255,0.1) 72%); box-shadow: inset 0 0 2px rgba(255,255,255,0.75); animation-name: fxWater; }
-    .fx-mote.moon { width: 12px; height: 12px; background: radial-gradient(circle, rgba(238,233,255,0.55), rgba(203,192,255,0) 70%); filter: blur(2.5px); animation-name: fxMoon; }
-    .fx-mote.smoke { width: 18px; height: 18px; background: radial-gradient(circle, rgba(205,205,212,0.4), rgba(165,165,175,0) 70%); filter: blur(4px); animation-name: fxSmoke; }
+    /* Pin-lights (Michael, 9 Dec 12:08): the faint orbs are gone. Each
+       mote is now a tiny crisp dot — a white-hot core, a tight coloured
+       halo — like dust catching studio light around the actions. Small,
+       defined, clearly alive; never a blurry circle. */
+    .fx-mote.heat { width: 5px; height: 5px; background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(255,196,120,0.95) 38%, rgba(255,132,62,0.55) 62%, rgba(255,110,50,0) 78%); box-shadow: 0 0 7px 1px rgba(255,150,70,0.55); animation-name: fxHeat; }
+    .fx-mote.heat.rose { background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(255,183,200,0.95) 38%, rgba(255,105,145,0.55) 62%, rgba(255,90,130,0) 78%); box-shadow: 0 0 7px 1px rgba(255,120,155,0.55); }
+    .fx-mote.gold { width: 5px; height: 5px; background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(255,232,160,0.95) 38%, rgba(240,200,95,0.55) 62%, rgba(238,194,94,0) 78%); box-shadow: 0 0 7px 1px rgba(240,205,100,0.55); animation-name: fxGold; }
+    .fx-mote.leaf { width: 5px; height: 5px; background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(178,242,178,0.95) 38%, rgba(74,180,100,0.55) 62%, rgba(62,166,94,0) 78%); box-shadow: 0 0 7px 1px rgba(110,215,140,0.5); animation-name: fxLeaf; }
+    .fx-mote.water { width: 5px; height: 5px; background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(205,238,255,0.95) 38%, rgba(110,175,255,0.55) 62%, rgba(90,150,255,0) 78%); box-shadow: 0 0 7px 1px rgba(120,185,255,0.55); animation-name: fxWater; }
+    .fx-mote.moon { width: 5px; height: 5px; background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(232,226,255,0.95) 38%, rgba(178,160,255,0.5) 62%, rgba(160,140,255,0) 78%); box-shadow: 0 0 7px 1px rgba(185,167,255,0.55); animation-name: fxMoon; }
+    .fx-mote.smoke { width: 5px; height: 5px; background: radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(228,228,235,0.9) 38%, rgba(180,180,195,0.45) 62%, rgba(165,165,180,0) 78%); box-shadow: 0 0 7px 1px rgba(200,200,215,0.45); animation-name: fxSmoke; }
+    /* Studio flash (Michael, 9 Dec 12:08): while a visitor lingers at the
+       top of a profile, a strobe occasionally fires over the hero — the
+       photo is being taken, right now, in a studio. Double pulse, then
+       darkness again. */
+    #heroFlash { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 125% 95% at 50% 40%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.5) 46%, rgba(255,255,255,0) 76%); }
+    #heroFlash.studio-flash { animation: studioFlash 0.55s ease-out both; }
+    @keyframes studioFlash { 0% { opacity: 0; } 12% { opacity: 0.85; } 27% { opacity: 0.07; } 43% { opacity: 0.5; } 100% { opacity: 0; } }
     @keyframes fxHeat { 0% { opacity: 0; transform: translate(0, 8px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.75)); } 25% { opacity: var(--fx-o, 0.5); } 40% { opacity: calc(var(--fx-o, 0.5) * 0.84); } 45% { transform: translate(var(--fx-x1, 4px), -28px) rotate(calc(var(--fx-r, 6deg) * 0.45)) scale(var(--fx-s, 1)); } 55% { opacity: var(--fx-o, 0.5); } 65% { opacity: calc(var(--fx-o, 0.5) * 0.92); } 100% { opacity: 0; transform: translate(var(--fx-x2, 8px), -68px) rotate(var(--fx-r, 6deg)) scale(calc(var(--fx-s, 1) * 1.15)); } }
     @keyframes fxLeaf { 0% { opacity: 0; transform: translate(0, 6px) rotate(calc(var(--fx-r, 30deg) * -0.7)) scale(calc(var(--fx-s, 1) * 0.8)); border-radius: 60% 40% 60% 40%; } 25% { opacity: var(--fx-o, 0.45); } 50% { transform: translate(var(--fx-x1, 10px), -26px) rotate(calc(var(--fx-r, 30deg) * 0.3)) scale(var(--fx-s, 1)); border-radius: 40% 60% 45% 55%; } 65% { opacity: var(--fx-o, 0.45); } 100% { opacity: 0; transform: translate(var(--fx-x2, 18px), -56px) rotate(var(--fx-r, 30deg)) scale(calc(var(--fx-s, 1) * 1.05)); border-radius: 55% 45% 60% 40%; } }
     @keyframes fxWater { 0% { opacity: 0; transform: translate(0, 6px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.8)); } 25% { opacity: var(--fx-o, 0.5); } 45% { transform: translate(var(--fx-x1, 3px), -24px) rotate(calc(var(--fx-r, 4deg) * 0.5)) scale(calc(var(--fx-s, 1) * 1.1)); } 60% { transform: translate(calc(var(--fx-x1, 3px) * 1.4), -36px) rotate(calc(var(--fx-r, 4deg) * 0.75)) scale(calc(var(--fx-s, 1) * 0.94)); } 65% { opacity: var(--fx-o, 0.5); } 100% { opacity: 0; transform: translate(var(--fx-x2, 6px), -54px) rotate(var(--fx-r, 4deg)) scale(var(--fx-s, 1)); } }
@@ -4052,6 +4063,7 @@
         </div>
 
         <div class="apple-hero-stage" id="appleHeroStage">
+          <div id="heroFlash"></div>
           ${c.crowned && c.heroVideo ? `<video class="apple-hero-photo active" src="${escapeHtml(c.heroVideo)}" autoplay muted loop playsinline></video>` : ""}<img
             style="${focusStyle(c)}"
             class="apple-hero-photo active ${c.crowned && !c.heroVideo ? "hero-live" : ""}" ${c.crowned && c.heroVideo ? 'style="display:none;"' : ""}
@@ -4702,12 +4714,12 @@
     // peak opacity, sway magnitudes (px: mid --fx-x1, top --fx-x2), total
     // rotation (deg). Heat alone bends in an S (x2 against the lean).
     const FX_TUNING = {
-      heat:  { dur: [4.5, 6.5], o: [0.38, 0.55], x1: 10, x2: 13, r: 10, sCurve: true },
-      leaf:  { dur: [6, 8],     o: [0.35, 0.5],  x1: 16, x2: 24, r: 40 },
-      water: { dur: [5, 6.5],   o: [0.4, 0.55],  x1: 6,  x2: 9,  r: 6 },
-      moon:  { dur: [7, 9],     o: [0.2, 0.34],  x1: 14, x2: 30, r: 8 },
-      smoke: { dur: [7, 9],     o: [0.16, 0.28], x1: 8,  x2: 12, r: 14 },
-      gold:  { dur: [4.5, 6],   o: [0.4, 0.6],   x1: 7,  x2: 11, r: 8 }
+      heat:  { dur: [4.5, 6.5], o: [0.6, 0.9], x1: 10, x2: 13, r: 10, sCurve: true },
+      leaf:  { dur: [6, 8],     o: [0.55, 0.85],  x1: 16, x2: 24, r: 40 },
+      water: { dur: [5, 6.5],   o: [0.6, 0.9],  x1: 6,  x2: 9,  r: 6 },
+      moon:  { dur: [7, 9],     o: [0.5, 0.8],  x1: 14, x2: 30, r: 8 },
+      smoke: { dur: [7, 9],     o: [0.45, 0.7], x1: 8,  x2: 12, r: 14 },
+      gold:  { dur: [4.5, 6],   o: [0.6, 0.9],   x1: 7,  x2: 11, r: 8 }
     };
     const FX_MOTE_CAP = 7; // concurrent ambient motes — the air stays breathable
     // Give one mote its own life; returns its duration in seconds. Burst mode
@@ -4751,8 +4763,22 @@
       // Jittered rhythm (1.6–3.2s, re-rolled every breath) — never a metronome.
       const tick = () => { spawnVibeMote(creator); vibeTimer = setTimeout(tick, 1600 + Math.random() * 1600); };
       vibeTimer = setTimeout(tick, 1600 + Math.random() * 1600);
+      scheduleFlash();
     }
-    function stopVibeFx() { if (vibeTimer) { clearTimeout(vibeTimer); vibeTimer = null; } const l = document.getElementById("vibeFxLayer"); if (l) l.innerHTML = ""; }
+let flashTimer = null;
+    function scheduleFlash() {
+      const tick = () => {
+        const ov = document.getElementById("profileOverlay");
+        const blocked = document.querySelector(".photo-lightbox.open") || document.getElementById("sheetBackdrop")?.classList.contains("open");
+        if (ov && ov.classList.contains("open") && ov.scrollTop < 80 && !document.hidden && !blocked) {
+          const f = document.getElementById("heroFlash");
+          if (f) { f.classList.remove("studio-flash"); void f.offsetWidth; f.classList.add("studio-flash"); }
+        }
+        flashTimer = setTimeout(tick, 6000 + Math.random() * 7000);
+      };
+      flashTimer = setTimeout(tick, 4500 + Math.random() * 3500);
+    }
+    function stopVibeFx() { if (vibeTimer) { clearTimeout(vibeTimer); vibeTimer = null; } if (flashTimer) { clearTimeout(flashTimer); flashTimer = null; } const l = document.getElementById("vibeFxLayer"); if (l) l.innerHTML = ""; }
     function toggleShortlist(creatorId) {
       if (creatorId === state.generatedProfileId) return; // never shortlist yourself
       setTimeout(persistState, 0);
