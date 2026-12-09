@@ -1126,6 +1126,12 @@
     .badge-unit { position: relative; display: inline-flex; margin-left: 7px; vertical-align: -2px; }
     .badge-unit .crown-mark { position: absolute; top: -9px; right: -8px; margin-left: 0; transform: rotate(14deg); z-index: 2; }
     .badge-unit .crown-mark svg { width: 13px; height: 13px; }
+    /* Marks move to the topbar (Michael, 9 Dec 13:56): the badge unit
+       sits just left of the message button — name returns to pure type. */
+    .topbar-marks { margin-left: auto; margin-right: 11px; display: flex; align-items: center; }
+    .topbar-marks .badge-unit { cursor: pointer; }
+    .topbar-marks .badge-unit .seal-badge { width: 27px; height: 27px; filter: drop-shadow(0 2px 9px rgba(0,0,0,0.5)); }
+    .topbar-marks > .crown-mark svg { width: 24px; height: 24px; }
     .crown-slot .badge-unit { position: absolute; left: 10px; top: 5px; margin-left: 0; }
     .crown-slot .badge-unit .crown-mark { left: auto; top: -9px; }
     .crown-slot .badge-unit .ember-seal .seal-badge-svg { width: 25px; height: 25px; }
@@ -4343,6 +4349,7 @@
           <button class="circle-glass-sm" onclick="closeProfile()" aria-label="Back">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
           </button>
+          <div class="topbar-marks">${nameMarksHTML(c)}</div>
           <button class="circle-glass-sm" onclick="startChatWith('${c.id}')" aria-label="Message">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </button>
@@ -4363,7 +4370,7 @@
         <div class="hero-fade-bridge" id="heroFadeBridge"></div>
 
         <div class="apple-identity-overlap">
-          <h1 class="apple-display-name"><span class="name-text">${escapeHtml(c.name)}</span><span class="crown-slot">${nameMarksHTML(c)}</span></h1>
+          <h1 class="apple-display-name"><span class="name-text">${escapeHtml(c.name)}</span></h1>
           <div class="apple-subline">${escapeHtml(c.roles.join(" · "))} · ${escapeHtml(c.neighbourhood)}</div>
         </div>
         ${isAdult ? `<div class="profile-id-pills"><button class="id-icon-btn" onclick="openAdultBadgeInfo()" aria-label="18 plus creator — what it means"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>18+</span></button></div>` : ""}
