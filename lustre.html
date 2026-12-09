@@ -958,7 +958,7 @@
     }
 
     .profile-topbar.scrolled {
-      background: rgba(12, 11, 15, 0.78);
+      background: rgba(var(--pdark-rgb, 12, 11, 15), 0.82);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-bottom-color: rgba(255, 255, 255, 0.09);
@@ -3789,6 +3789,7 @@
       const setProfileThemeRgb = (rgb) => {
         const darker = [Math.round(rgb[0] * 0.56), Math.round(rgb[1] * 0.56), Math.round(rgb[2] * 0.56)];
         ov.style.backgroundColor = `rgb(${darker[0]}, ${darker[1]}, ${darker[2]})`;
+        ov.style.setProperty("--pdark-rgb", darker.join(", "));
         setThemeColor(`rgb(${darker[0]}, ${darker[1]}, ${darker[2]})`);
         ov.style.setProperty("--vacc", rgbStr(accentFromRich(rgb)));
         const melt = document.getElementById("appleHeroMelt");
