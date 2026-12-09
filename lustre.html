@@ -589,6 +589,8 @@
     }
     .app-shell.nav-hidden .floating-nav { pointer-events: none; }
     .app-shell.nav-hidden .main-viewport { padding-bottom: 24px; }
+    .app-shell.profile-open .main-viewport { opacity: 0; }
+    .app-shell.profile-open .app-header, .app-shell.profile-open .bookings-strip, .app-shell.profile-open .floating-nav-wrap { opacity: 0; transition: none; }
     @media (prefers-reduced-motion: reduce) { .floating-nav-wrap { transition: none; } }
 
     .floating-nav {
@@ -680,10 +682,10 @@
       inset: 0;
       z-index: 50;
       background: #0a090c;
-      transform: translateY(100%);
+      transform: translateY(14px);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.38s var(--ease-calm), opacity 0.28s ease, background-color 1.4s ease;
+      transition: transform 0.32s var(--ease-calm), opacity 0.28s ease, background-color 1.4s ease;
       overflow-y: auto;
       overflow-x: hidden;
       scrollbar-width: none;
@@ -692,6 +694,7 @@
     .profile-overlay::-webkit-scrollbar {
       display: none;
     }
+    .profile-overlay.entering { transition: transform 0.32s var(--ease-calm), opacity 0.28s ease; }
 
     /* Profile bottom glow (Michael, 9 Dec 11:46): a soft light pooled at
        the bottom of the screen while a creator's page is open, coloured
@@ -931,7 +934,7 @@
     .profile-overlay .apple-hero-photo { cursor: zoom-in; }
 
     .profile-overlay.open .apple-identity-overlap, .profile-overlay.open .apple-action-row { animation: riseIn 0.55s cubic-bezier(0.22,0.9,0.24,1) 0.08s both; }
-    .profile-overlay.open .apple-hero-stage { animation: heroBloom 0.65s cubic-bezier(0.22,0.9,0.24,1) both; transform-origin: center 38%; }
+    .profile-overlay.open .apple-hero-stage { animation: none; }
     @keyframes heroBloom { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: scale(1); } }
     @media (prefers-reduced-motion: reduce) { .profile-overlay.open .apple-hero-stage { animation: none; } }
     @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -4127,7 +4130,7 @@
       setTimeout(maybeCelebrate, 500);
       const cachedTheme = sampledColorCache.get(`${photos[0]}::${tpl}`);
       if (cachedTheme) setProfileThemeRgb(cachedTheme);
-      else { ov.style.backgroundColor = "rgb(16, 13, 20)"; setThemeColor("rgb(16, 13, 20)"); } // neutral until the one true sample arrives
+      else setProfileThemeRgb(initialRgb); // photo-derived colour instantly; the true sample refines it once loaded
       ov.scrollTop = 0;
       // Tap any photo on this profile (hero or portfolio) to see it full-screen.
       // The viewer browses this member's unique photos in order.
@@ -4153,7 +4156,9 @@
         });
       });
 
+      ov.classList.add("entering");
       ov.classList.add("open");
+      setTimeout(() => ov.classList.remove("entering"), 650);
       const sbb = document.createElement("div");
       sbb.className = "sticky-book-bar";
       sbb.id = "stickyBookBar";
