@@ -1238,6 +1238,10 @@
     }
 
     /* ONE quiet trust line under the buttons */
+    .btn-subscribe { display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 40px); margin: 14px 20px 0; padding: 14px 18px; border: none; border-radius: 999px; cursor: pointer; background: linear-gradient(45deg, #f5d67b, #e8b34b, #b98a2e); color: #241a05; font-size: 14.5px; font-weight: 800; letter-spacing: 0.01em; box-shadow: 0 12px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.65); transition: transform 0.15s ease; }
+    .btn-subscribe:active { transform: scale(0.97); }
+    .roster-line { display: flex; align-items: center; gap: 8px; margin: 12px 22px 0; font-size: 12px; line-height: 1.45; color: var(--text-secondary); }
+    .roster-dot { width: 7px; height: 7px; border-radius: 50%; background: #e8b34b; box-shadow: 0 0 8px rgba(232,179,75,0.8); flex: none; }
     .apple-trust-line {
       text-align: center;
       font-size: 12.5px;
@@ -3135,7 +3139,7 @@
       creatorSearch: "",
       creatorsView: "list",
       creatorRoleFilter: "All",
-      creators: deepClone(INITIAL_CREATORS).map(c => ({ ...c, socials: SOCIALS_BY_ID[c.id] || [{ platform: "Instagram", handle: c.handle, followers: "New", url: "instagram.com/" + c.handle.replace("@", "") }] })),
+      creators: deepClone(INITIAL_CREATORS).map(c => ({ ...c, managed: ["elena", "sienna", "valentina"].includes(c.id), socials: SOCIALS_BY_ID[c.id] || [{ platform: "Instagram", handle: c.handle, followers: "New", url: "instagram.com/" + c.handle.replace("@", "") }] })),
       bookings: deepClone(INITIAL_BOOKINGS),
       chats: deepClone(INITIAL_CHATS),
       activeChatId: null,
@@ -3230,7 +3234,7 @@
         container.innerHTML = `
           <button class="pill-join" onclick="openOrbOnboarding()">
             <span>✦</span>
-            <span>Join Hub</span>
+            <span>Join the Roster</span>
           </button>
         `;
       }
@@ -3358,6 +3362,7 @@
         ${checkRow("Identity verified", "Government ID checked against this profile")}
         ${isAdult ? checkRow("Age verified · 18+", "Adult creator status confirmed; profile stays SFW in the hub") : checkRow("Portfolio verified", "Work on this profile confirmed as their own")}
         ${checkRow("Booking record", escapeHtml(c.shortTrust) + " through the hub, confirmed by both parties")}
+        ${c.managed ? checkRow("Lustre Roster · Managed", "Professionally represented by Lustre \u2014 shoots, posting and memberships handled by the team") : ""}
         ${checkRow("Community standing", "No upheld reports; Verified status is withdrawn if standards slip")}
         <button class="btn-primary-pill" style="width:100%; margin-top:16px;" onclick="closeSheet()">Got it</button>
       `);
@@ -3957,7 +3962,7 @@
               <span class="boundaries-strip-title">${escapeHtml(s.handle)}</span>
               <span class="sfw-pill">External</span>
             </div>
-            <p class="boundaries-strip-note">This creator's exclusive content lives on their own VIP page. Lustre never hosts adult content — this button takes you out of the app.</p>
+            <p class="boundaries-strip-note">This creator is on the Lustre Roster — her exclusive content lives on her own VIP page, professionally managed by the Lustre team: shoots, posting and memberships handled for her. Lustre never hosts adult content — this button takes you out of the app.</p>
             <button class="btn-primary-pill" style="width:100%; background:${platformBrand("VIP").bg}; color:${platformBrand("VIP").text}; border-color:transparent;" onclick="openOutboundPreview('${escapeHtml(c.name)}', 'VIP page', '${escapeHtml(s.url)}', true)">Open VIP page ↗</button>
           </div>`;
         }
@@ -4060,6 +4065,8 @@
         </div>
 
         <div class="apple-trust-line">${trustLineHTML(c)}${vibeChipHTML(c)}</div>
+        ${(() => { const vip = socials.find(s => s.platform === "VIP"); return c.managed && vip ? `<button class="btn-subscribe" onclick="openOutboundPreview('${escapeHtml(c.name)}', 'VIP page', '${escapeHtml(vip.url)}', true)">Subscribe · ${escapeHtml(vip.handle)} \u2197</button>` : ""; })()}
+        ${c.managed ? `<div class="roster-line"><span class="roster-dot"></span><span><strong style="color:#e8c87a;">Lustre Roster</strong> · Professionally managed by Lustre \u2014 shoots, posting &amp; memberships handled by our team, so she can focus on creating.</span></div>` : ""}
 
         <div class="profile-content">
           <div class="avail-glass-card" onclick="${isOwn ? "openProfileEditor()" : "openBookingModal('" + c.id + "')"}">
