@@ -2668,13 +2668,52 @@
           f = [Math.max(8, Math.min(92, f[0])), Math.max(6, Math.min(72, f[1]))];
           autoFocusCache[src] = f; persistAutoFocus();
           // Any copy of this photo already on screen reframes itself.
-          document.querySelectorAll("img").forEach((im) => { if (im.getAttribute("src") === src) im.style.objectPosition = f[0] + "% " + f[1] + "%"; });
+          document.querySelectorAll("img").forEach((im) => { if (im.getAttribute("src") !== src) return; if (im.classList.contains("apple-hero-photo")) { const p = heroObjectPosition(im, f); if (p) im.style.objectPosition = p; } else im.style.objectPosition = f[0] + "% " + f[1] + "%"; });
         }
         return f;
       })();
       const r = await autoFocusPending[src]; delete autoFocusPending[src]; return r;
     }
     function autoFocusStyle(src) { const f = autoFocusCache[src]; return f ? `object-position: ${f[0]}% ${f[1]}%;` : null; }
+    // === Hero-box framing (Michael, 9 Dec 12:46) ===
+    // The profile hero lives in a much taller box than the feed card, so
+    // one object-position cannot serve both: cover zooms harder in the
+    // tall box and the head rides up behind the Dynamic Island. The hero
+    // therefore gets its own framing, solved from the measured face
+    // centre and the real box geometry: place the face centre at ~48%
+    // of the hero height and never higher than 150pt, so the head stays
+    // clear of the island and the top chips — while the photo still
+    // bleeds to the very top edge of the screen.
+    function faceCentreFor(src, c) {
+      if (autoFocusCache[src]) return autoFocusCache[src];
+      const id = uUrlIdMap.get(src);
+      if (id && PHOTO_FOCUS[id]) return PHOTO_FOCUS[id];
+      if (c && c.focus && c.photos && src === c.photos[0]) return c.focus;
+      return null;
+    }
+    function heroObjectPosition(img, centre) {
+      const box = img.parentElement;
+      if (!box || !img.naturalWidth || !centre) return null;
+      const bw = box.clientWidth, bh = box.clientHeight;
+      if (!bw || !bh) return null;
+      const s = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
+      const dispW = img.naturalWidth * s, dispH = img.naturalHeight * s;
+      const ovX = Math.max(0, dispW - bw), ovY = Math.max(0, dispH - bh);
+      const fx = centre[0] / 100 * dispW, fy = centre[1] / 100 * dispH;
+      const targetY = Math.max(150, bh * 0.48);
+      let px = ovX > 0 ? (fx - bw / 2) / ovX * 100 : centre[0];
+      let py = ovY > 0 ? (fy - targetY) / ovY * 100 : centre[1];
+      px = Math.max(0, Math.min(100, px));
+      py = Math.max(0, Math.min(100, py));
+      return Math.round(px) + "% " + Math.round(py) + "%";
+    }
+    function frameHeroPhoto(img, c) {
+      if (!img || !img.naturalWidth) return;
+      const centre = faceCentreFor(img.getAttribute("src"), c);
+      const pos = heroObjectPosition(img, centre);
+      if (pos) img.style.objectPosition = pos;
+    }
+
     async function warmAutoFocus() {
       const srcs = new Set();
       (state.creators || []).forEach((c) => (c.photos || []).forEach((p) => srcs.add(p)));
@@ -4341,7 +4380,10 @@
       heroImgs.forEach((img, idx) => {
         if (img.complete && img.naturalWidth > 0 && idx === 0) updateForIdx(0);
         else if (idx === 0) img.onload = () => updateForIdx(0);
+        if (img.complete && img.naturalWidth > 0) frameHeroPhoto(img, c);
+        else img.addEventListener("load", () => frameHeroPhoto(img, c), { once: true });
       });
+      requestAnimationFrame(() => heroImgs.forEach((img) => frameHeroPhoto(img, c)));
 
       // SINGLE HERO (locked 8 Dec, Michael's decision): no crossfade.
       // The hero is the one photo the member sets; the page colour is
