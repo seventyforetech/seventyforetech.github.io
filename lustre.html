@@ -4598,6 +4598,28 @@
     // Photo reposition editor: drag to set your own focus; the auto
     // face-centre is the starting point, never a cage.
     const focusEditorState = { creatorId: null, x: 50, y: 50 };
+    // Self-service controls (Michael, 9 Dec 14:05): pause + delete own
+    // profile. Live behaviour is specified in the Self-Service Addendum.
+    function togglePauseProfile(btn) {
+      state.profilePaused = !state.profilePaused;
+      showToast(state.profilePaused ? "Profile paused — you're hidden everywhere" : "Profile live again");
+      if (btn) btn.textContent = state.profilePaused ? "Unpause my profile" : "Pause my profile";
+    }
+    function deleteMyProfile() {
+      openSheet(`<div class="sheet-handle"></div>
+        <div style="padding:6px 4px 2px;">
+          <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:600; margin:4px 0 8px;">Delete your profile?</h3>
+          <p style="font-size:14px; line-height:1.6; color:var(--text-secondary);">Your profile, photos and messages are hidden <b style="color:#fff">immediately</b>. You then have <b style="color:#fff">30 days</b> to change your mind — after that, everything is permanently erased. This is your data and your call, always.</p>
+          <button class="btn-primary-pill" style="width:100%; margin-top:14px; background:#e05e5e;" onclick="confirmDeleteMyProfile()">Delete my profile</button>
+          <button class="btn-ghost-pill" style="width:100%; margin-top:9px;" onclick="closeSheet()">Keep my profile</button>
+        </div>`);
+    }
+    function confirmDeleteMyProfile() {
+      state.generatedProfileId = null;
+      state.profilePaused = true;
+      closeSheet(); closeProfile(); switchTab("feed");
+      showToast("Profile deleted — 30-day undo window started (prototype)");
+    }
     // Edit Profile (Michael, 22:50): owners get a real editor — a
     // pre-filled form that saves in place — not a trip back through
     // onboarding. The full walk-through remains one tap away inside it.
@@ -4638,6 +4660,14 @@
             <button class="btn-ghost-pill" style="flex:1;" onclick="closeSheet(); openOrbOnboarding()">Redo walk-through</button>
           </div>
           <button class="btn-primary-pill" style="width:100%; margin-top:10px;" onclick="saveProfileEditor()">Save changes</button>
+          <div style="margin-top:20px; border-top:1px solid rgba(255,255,255,0.09); padding-top:14px;">
+            <div style="font-size:11.5px; font-weight:700; letter-spacing:0.09em; color:var(--text-secondary); margin-bottom:9px;">YOUR CONTROLS</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-ghost-pill" style="flex:1;" onclick="togglePauseProfile(this)">Pause my profile</button>
+              <button class="btn-ghost-pill" style="flex:1; color:#ff9c9c; border-color:rgba(255,120,120,0.45);" onclick="deleteMyProfile()">Delete my profile</button>
+            </div>
+            <p style="font-size:11.5px; color:var(--text-secondary); line-height:1.5; margin-top:9px;">Pausing hides you everywhere, instantly. Deleting hides you now and erases everything after a 30-day undo window.</p>
+          </div>
         </div>
       `);
     }
@@ -6766,7 +6796,8 @@ let flashTimer = null;
       <div class="adm-field"><label>Profile state</label><select id="aeState"><option value="live" ${a.state === "live" ? "selected" : ""}>Live</option><option value="draft" ${a.state === "draft" ? "selected" : ""}>Draft (hidden)</option></select></div>
       <div class="adm-field"><label>Marks & flags</label><div>${tog("sealed", "Verified", c.sealed)}${tog("crowned", "Crown", c.crowned)}${tog("roster", "Lustre Roster", c.roster)}${tog("founding", "Founding", a.founding)}${tog("adult", "18+", c.adult)}</div></div>
       <p class="adm-note">Consent recorded by ${a.consentBy} · ${a.consentAt} — this person agreed to be listed.</p>
-      <div class="adm-actions"><button class="adm-btn" onclick="admSaveCreator('${id}')">Save changes</button><button class="adm-btn ghost" onclick="admPreviewCreator('${id}')">View as public</button></div>`);
+      <div class="adm-actions"><button class="adm-btn" onclick="admSaveCreator('${id}')">Save changes</button><button class="adm-btn ghost" onclick="admPreviewCreator('${id}')">View as public</button></div>
+      <div class="adm-actions"><button class="adm-btn ghost" style="color:#ff9c9c;border-color:rgba(255,120,120,0.45)" onclick="admRemoveCreator('${id}')">Remove this user</button></div>`);
     }
     function admToggleFlag(id, key, el) {
       const c = state.creators.find(x => x.id === id); const a = creatorAdmin(c);
@@ -6780,6 +6811,18 @@ let flashTimer = null;
       c.handle = document.getElementById("aeHandle").value;
       a.state = document.getElementById("aeState").value;
       admLog(`Profile edited — ${c.name}`); admSheetClose(); admRender(); showToast("Saved — " + c.name);
+    }
+    function admRemoveCreator(id) {
+      const c = state.creators.find(x => x.id === id); if (!c) return;
+      admSheetOpen(`<div class="sheet-handle"></div><h3>Remove ${c.name}?</h3>
+      <p style="font-size:14.5px;line-height:1.6">Their profile disappears from the app and the roster. In the live system (Phase B) removals are a soft-delete — archived, restorable by an Owner, and always activity-logged. In this prototype the removal is immediate.</p>
+      <div class="adm-actions"><button class="adm-btn" style="background:#e05e5e;color:#fff" onclick="admConfirmRemove('${id}')">Remove user</button><button class="adm-btn ghost" onclick="admEditCreator('${id}')">Cancel</button></div>`);
+    }
+    function admConfirmRemove(id) {
+      const c = state.creators.find(x => x.id === id); if (!c) return;
+      state.creators = state.creators.filter(x => x.id !== id);
+      admLog(`User removed — ${c.name}`);
+      admSheetClose(); admRender(); showToast("Removed — " + c.name);
     }
     function admPreviewCreator(id) { admSheetClose(); closeAdmin(); setTimeout(() => openProfile(id, "feed"), 480); }
     function admAddPerson() {
