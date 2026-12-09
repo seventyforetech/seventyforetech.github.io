@@ -830,9 +830,15 @@
        top of a profile, a strobe occasionally fires over the hero — the
        photo is being taken, right now, in a studio. Double pulse, then
        darkness again. */
-    #heroFlash { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 125% 95% at 50% 40%, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.5) 46%, rgba(255,255,255,0) 76%); }
-    #heroFlash.studio-flash { animation: studioFlash 0.55s ease-out both; }
-    @keyframes studioFlash { 0% { opacity: 0; } 12% { opacity: 0.85; } 27% { opacity: 0.07; } 43% { opacity: 0.5; } 100% { opacity: 0; } }
+    /* Studio flash v2 (Michael, 9 Dec 13:24): the flash belongs to the
+       WHOLE PAGE, not the photo — a page-wide layer, so no cropped line
+       where the hero ends. Softer peaks; sometimes a single pulse
+       instead of the double strobe. */
+    #pageFlash { position: absolute; inset: 0; z-index: 60; pointer-events: none; opacity: 0; }
+    #pageFlash.studio-flash { animation: studioFlash 0.6s ease-out both; }
+    #pageFlash.studio-flash.single { animation-name: studioFlashSingle; }
+    @keyframes studioFlash { 0% { opacity: 0; } 12% { opacity: 0.42; } 27% { opacity: 0.05; } 43% { opacity: 0.24; } 100% { opacity: 0; } }
+    @keyframes studioFlashSingle { 0% { opacity: 0; } 14% { opacity: 0.38; } 100% { opacity: 0; } }
     @keyframes fxHeat { 0% { opacity: 0; transform: translate(0, 8px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.75)); } 25% { opacity: var(--fx-o, 0.5); } 40% { opacity: calc(var(--fx-o, 0.5) * 0.84); } 45% { transform: translate(var(--fx-x1, 4px), -28px) rotate(calc(var(--fx-r, 6deg) * 0.45)) scale(var(--fx-s, 1)); } 55% { opacity: var(--fx-o, 0.5); } 65% { opacity: calc(var(--fx-o, 0.5) * 0.92); } 100% { opacity: 0; transform: translate(var(--fx-x2, 8px), -68px) rotate(var(--fx-r, 6deg)) scale(calc(var(--fx-s, 1) * 1.15)); } }
     @keyframes fxLeaf { 0% { opacity: 0; transform: translate(0, 6px) rotate(calc(var(--fx-r, 30deg) * -0.7)) scale(calc(var(--fx-s, 1) * 0.8)); border-radius: 60% 40% 60% 40%; } 25% { opacity: var(--fx-o, 0.45); } 50% { transform: translate(var(--fx-x1, 10px), -26px) rotate(calc(var(--fx-r, 30deg) * 0.3)) scale(var(--fx-s, 1)); border-radius: 40% 60% 45% 55%; } 65% { opacity: var(--fx-o, 0.45); } 100% { opacity: 0; transform: translate(var(--fx-x2, 18px), -56px) rotate(var(--fx-r, 30deg)) scale(calc(var(--fx-s, 1) * 1.05)); border-radius: 55% 45% 60% 40%; } }
     @keyframes fxWater { 0% { opacity: 0; transform: translate(0, 6px) rotate(0deg) scale(calc(var(--fx-s, 1) * 0.8)); } 25% { opacity: var(--fx-o, 0.5); } 45% { transform: translate(var(--fx-x1, 3px), -24px) rotate(calc(var(--fx-r, 4deg) * 0.5)) scale(calc(var(--fx-s, 1) * 1.1)); } 60% { transform: translate(calc(var(--fx-x1, 3px) * 1.4), -36px) rotate(calc(var(--fx-r, 4deg) * 0.75)) scale(calc(var(--fx-s, 1) * 0.94)); } 65% { opacity: var(--fx-o, 0.5); } 100% { opacity: 0; transform: translate(var(--fx-x2, 6px), -54px) rotate(var(--fx-r, 4deg)) scale(var(--fx-s, 1)); } }
@@ -2543,6 +2549,7 @@
         <button class="btn-pitch" onclick="saveFocusEditor()">Save position</button>
       </div>
     </div>
+    <div id="pageFlash"></div>
     <div class="photo-lightbox" id="photoLightbox">
         <img id="lightboxImg" alt="Full-screen photo" />
         <button class="lb-btn lb-close" onclick="closePhotoLightbox()" aria-label="Close">
@@ -4260,7 +4267,6 @@
         </div>
 
         <div class="apple-hero-stage" id="appleHeroStage">
-          <div id="heroFlash"></div>
           ${c.crowned && c.heroVideo ? `<video class="apple-hero-photo active" src="${escapeHtml(c.heroVideo)}" autoplay muted loop playsinline></video>` : ""}<img
             style="${focusStyle(c)}"
             class="apple-hero-photo active ${c.crowned && !c.heroVideo ? "hero-live" : ""}" ${c.crowned && c.heroVideo ? 'style="display:none;"' : ""}
@@ -5001,19 +5007,31 @@
     }
 let flashTimer = null;
     function scheduleFlash() {
+      const fire = (single) => {
+        const ov = document.getElementById("profileOverlay");
+        const f = document.getElementById("pageFlash");
+        if (!ov || !f) return;
+        const pk = (VIBE_PACKS[ov.dataset.vibe] || VIBE_PACKS.moon);
+        f.style.background = `radial-gradient(ellipse 140% 105% at 50% 34%, rgba(${pk.flash},0.50) 0%, rgba(${pk.flash},0.22) 52%, rgba(${pk.flash},0) 82%)`;
+        f.classList.remove("studio-flash", "single"); void f.offsetWidth;
+        f.classList.add("studio-flash");
+        if (single) f.classList.add("single");
+      };
       const tick = () => {
         const ov = document.getElementById("profileOverlay");
         const blocked = document.querySelector(".photo-lightbox.open") || document.getElementById("sheetBackdrop")?.classList.contains("open");
         if (ov && ov.classList.contains("open") && ov.scrollTop < 80 && !document.hidden && !blocked) {
-          const f = document.getElementById("heroFlash");
-          if (f) {
-            const pk = (VIBE_PACKS[ov.dataset.vibe] || VIBE_PACKS.moon);
-            f.style.background = `radial-gradient(ellipse 125% 95% at 50% 40%, rgba(${pk.flash},0.96) 0%, rgba(${pk.flash},0.5) 46%, rgba(${pk.flash},0) 76%)`;
-            f.classList.remove("studio-flash"); void f.offsetWidth; f.classList.add("studio-flash");
-          }
+          fire(Math.random() < 0.22);
+          // Occasionally an echo flash follows, like a second frame.
+          if (Math.random() < 0.18) setTimeout(() => {
+            const b2 = document.querySelector(".photo-lightbox.open") || document.getElementById("sheetBackdrop")?.classList.contains("open");
+            if (ov.classList.contains("open") && !b2) fire(true);
+          }, 700 + Math.random() * 700);
         }
+        // Every gap re-rolled and skewed (Michael, 9 Dec): no rhythm to
+        // learn — some pauses stretch to nearly twice the pack's range.
         const gp = (VIBE_PACKS[ov && ov.dataset.vibe] || VIBE_PACKS.moon).flashGap;
-        flashTimer = setTimeout(tick, gp[0] + Math.random() * (gp[1] - gp[0]));
+        flashTimer = setTimeout(tick, gp[0] + Math.pow(Math.random(), 1.7) * (gp[1] - gp[0]) * 1.9);
       };
       flashTimer = setTimeout(tick, 4500 + Math.random() * 3500);
     }
