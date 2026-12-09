@@ -1114,6 +1114,21 @@
       text-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
     }
 
+    /* Atmosphere name treatments — the pack, felt on the name itself. */
+    .profile-overlay[data-vibe="heat"] .apple-display-name { text-shadow: 0 0 26px rgba(255, 110, 70, 0.5), 0 6px 28px rgba(0, 0, 0, 0.35); }
+    .profile-overlay[data-vibe="leaf"] .apple-display-name { text-shadow: 0 0 24px rgba(110, 216, 140, 0.4), 0 6px 28px rgba(0, 0, 0, 0.35); }
+    .profile-overlay[data-vibe="water"] .apple-display-name { text-shadow: 0 0 24px rgba(92, 169, 255, 0.45), 0 6px 28px rgba(0, 0, 0, 0.35); }
+    .profile-overlay[data-vibe="smoke"] .apple-display-name { text-shadow: 0 0 20px rgba(168, 178, 200, 0.35), 0 6px 28px rgba(0, 0, 0, 0.35); }
+    .profile-overlay[data-vibe="moon"] .apple-display-name { animation: nameSheenGlow 9s ease-in-out infinite; }
+    @keyframes nameSheenGlow { 0%, 100% { text-shadow: 0 0 16px rgba(185, 167, 255, 0.28), 0 6px 28px rgba(0, 0, 0, 0.35); } 50% { text-shadow: 0 0 30px rgba(205, 195, 255, 0.55), 0 6px 28px rgba(0, 0, 0, 0.35); } }
+    @media (prefers-reduced-motion: reduce) { .profile-overlay[data-vibe="moon"] .apple-display-name { animation: none; } }
+    /* Atmosphere picker (Edit Profile) */
+    .atmo-opt { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); color: #fff; text-align: left; cursor: pointer; }
+    .atmo-opt.sel { border-color: rgba(232, 179, 75, 0.85); background: rgba(232, 179, 75, 0.13); }
+    .atmo-opt .atmo-emoji { font-size: 19px; line-height: 1; }
+    .atmo-opt .atmo-name { font-size: 13px; font-weight: 700; display: block; }
+    .atmo-opt .atmo-desc { font-size: 10.5px; color: var(--text-secondary); display: block; margin-top: 1px; }
+
     .apple-subline {
       margin-top: 8px;
       font-size: 13.5px;
@@ -3352,6 +3367,29 @@
     // Vibe labels mirror the onboarding orb field — one vocabulary everywhere.
     const VIBE_GLOW = { heat: "255, 138, 92", leaf: "110, 216, 140", water: "92, 169, 255", moon: "185, 167, 255", smoke: "168, 178, 200" };
     const VIBE_LABELS = { "😈": "After Dark", "🌿": "Botanical", "🌊": "Ocean", "🌙": "Moonlit", "💨": "Smoke", "🔥": "Ember Heart", "💧": "Raindrop", "☁️": "Cloud Soft" };
+    // Atmosphere packs (Michael, 9 Dec 12:20): a vibe is no longer a
+    // labelled chip on the profile — the label lives in Settings/Edit
+    // Profile only. What visitors get is the FEELING: each pack drives the
+    // profile's accent, a colour undertone in the page wash, the studio
+    // flash's temperature and rhythm, the name treatment, and the motes.
+    const VIBE_PACKS = {
+      heat:  { accent: [255, 122, 89],  tint: 0.16, flash: "255, 216, 178", flashGap: [6000, 12000] },
+      leaf:  { accent: [110, 216, 140], tint: 0.12, flash: "238, 255, 240", flashGap: [8000, 14000] },
+      water: { accent: [92, 169, 255],  tint: 0.12, flash: "205, 230, 255", flashGap: [8000, 14000] },
+      moon:  { accent: [185, 167, 255], tint: 0.13, flash: "214, 222, 255", flashGap: [10000, 17000] },
+      smoke: { accent: [168, 178, 200], tint: 0.08, flash: "226, 229, 236", flashGap: [12000, 20000] }
+    };
+    const VIBE_DESCS = { "😈": "Warm strobe · ember-lit name", "🔥": "Warm strobe · ember-lit name", "🌿": "Leaf drift · soft green light", "🌊": "Cool blue light · slow rain of motes", "💧": "Cool blue light · slow rain of motes", "🌙": "Slow silver sheen · rare flash", "💨": "Slow haze · muted light", "☁️": "Slow haze · muted light" };
+    function vibePackFor(c) {
+      const fx = (typeof VIBE_FX !== "undefined" && VIBE_FX[c.vibe]) || "moon";
+      return { fx, pack: VIBE_PACKS[fx] || VIBE_PACKS.moon };
+    }
+    function pickVibe(emoji) {
+      if (!profileEditState) return;
+      profileEditState.vibe = emoji;
+      document.querySelectorAll(".atmo-opt").forEach((b) => b.classList.toggle("sel", b.dataset.emoji === emoji));
+    }
+
     function vibeChipHTML(c) {
       if (!c.vibe) return "";
       const label = VIBE_LABELS[c.vibe] || "Vibe";
@@ -3814,11 +3852,14 @@
 
       const initialRgb = clampRichDarkRgb(...getFallbackRgb(photos[0]), tpl);
       const setProfileThemeRgb = (rgb) => {
-        const darker = [Math.round(rgb[0] * 0.56), Math.round(rgb[1] * 0.56), Math.round(rgb[2] * 0.56)];
+        const { fx, pack } = vibePackFor(c);
+        ov.dataset.vibe = fx;
+        const base = [Math.round(rgb[0] * 0.56), Math.round(rgb[1] * 0.56), Math.round(rgb[2] * 0.56)];
+        const darker = base.map((v, i) => Math.round(v * (1 - pack.tint) + pack.accent[i] * pack.tint));
         ov.style.backgroundColor = `rgb(${darker[0]}, ${darker[1]}, ${darker[2]})`;
         ov.style.setProperty("--pdark-rgb", darker.join(", "));
         setThemeColor(`rgb(${darker[0]}, ${darker[1]}, ${darker[2]})`);
-        ov.style.setProperty("--vacc", rgbStr(accentFromRich(rgb)));
+        ov.style.setProperty("--vacc", rgbStr(accentFromRich(rgb).map((v, i) => Math.round(v * 0.55 + pack.accent[i] * 0.45))));
         const melt = document.getElementById("appleHeroMelt");
         if (melt) {
           melt.style.background = `linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, transparent 30%, ${rgbStr(rgb, 0.16)} 55%, ${rgbStr(rgb, 0.38)} 74%, ${rgbStr(darker, 0.72)} 90%, ${rgbStr(darker, 1)} 100%)`;
@@ -4108,7 +4149,7 @@
           </button>
         </div>
 
-        <div class="apple-trust-line">${trustLineHTML(c)}${vibeChipHTML(c)}</div>
+        <div class="apple-trust-line">${trustLineHTML(c)}</div>
         ${(() => { const vip = socials.find(s => s.platform === "VIP"); return c.managed && vip ? `<button class="btn-subscribe" onclick="openOutboundPreview('${escapeHtml(c.name)}', 'VIP page', '${escapeHtml(vip.url)}', true)">Subscribe · ${escapeHtml(vip.handle)} \u2197</button>` : ""; })()}
         ${c.managed ? `<div class="roster-line"><span class="roster-dot"></span><span><strong style="color:#e8c87a;">Lustre Roster</strong> · Professionally managed by Lustre \u2014 shoots, posting &amp; memberships handled by our team, so she can focus on creating.</span></div>` : ""}
 
@@ -4318,7 +4359,7 @@
     function openProfileEditor() {
       const c = getCreator(state.generatedProfileId);
       if (!c) { openOrbOnboarding(); return; }
-      profileEditState = { name: c.name, handle: c.handle, rate: c.rate, neighbourhood: c.neighbourhood, bio: c.bio };
+      profileEditState = { name: c.name, handle: c.handle, rate: c.rate, neighbourhood: c.neighbourhood, bio: c.bio, vibe: c.vibe || "🌙" };
       openSheet(`
         <div class="sheet-handle"></div>
         <div style="max-height:72vh; overflow-y:auto; padding:2px 2px 6px;">
@@ -4332,6 +4373,13 @@
             </div>
             <input class="glass-input" value="${escapeHtml(c.neighbourhood)}" placeholder="Neighbourhood, London" oninput="profileEditState.neighbourhood = this.value" />
             <textarea class="glass-input" rows="4" placeholder="Bio" oninput="profileEditState.bio = this.value">${escapeHtml(c.bio)}</textarea>
+          </div>
+          <div style="margin-top:18px;">
+            <div style="font-size:11.5px; font-weight:700; letter-spacing:0.09em; color:var(--text-secondary);">YOUR ATMOSPHERE</div>
+            <p style="font-size:12.5px; color:var(--text-secondary); margin:5px 0 10px;">Your atmosphere is your profile's behaviour — its light, colour undertone, name treatment and motion. Visitors feel it on your page; the label lives here, not on your profile.</p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              ${Object.entries(VIBE_LABELS).map(([emoji, label]) => `<button type="button" class="atmo-opt ${(c.vibe || "🌙") === emoji ? "sel" : ""}" data-emoji="${emoji}" onclick="pickVibe('${emoji}')"><span class="atmo-emoji">${emoji}</span><span><span class="atmo-name">${label}</span><span class="atmo-desc">${VIBE_DESCS[emoji] || ""}</span></span></button>`).join("")}
+            </div>
           </div>
           <div style="display:flex; gap:10px; margin-top:16px;">
             <button class="btn-ghost-pill" style="flex:1;" onclick="closeSheet(); openFocusEditor('${c.id}')">Reposition cover</button>
@@ -4349,6 +4397,7 @@
       c.rate = profileEditState.rate.trim() || c.rate;
       c.neighbourhood = profileEditState.neighbourhood.trim() || c.neighbourhood;
       c.bio = profileEditState.bio.trim() || c.bio;
+      if (profileEditState.vibe) c.vibe = profileEditState.vibe;
       persistState();
       closeSheet();
       renderHeaderActions();
@@ -4784,9 +4833,14 @@ let flashTimer = null;
         const blocked = document.querySelector(".photo-lightbox.open") || document.getElementById("sheetBackdrop")?.classList.contains("open");
         if (ov && ov.classList.contains("open") && ov.scrollTop < 80 && !document.hidden && !blocked) {
           const f = document.getElementById("heroFlash");
-          if (f) { f.classList.remove("studio-flash"); void f.offsetWidth; f.classList.add("studio-flash"); }
+          if (f) {
+            const pk = (VIBE_PACKS[ov.dataset.vibe] || VIBE_PACKS.moon);
+            f.style.background = `radial-gradient(ellipse 125% 95% at 50% 40%, rgba(${pk.flash},0.96) 0%, rgba(${pk.flash},0.5) 46%, rgba(${pk.flash},0) 76%)`;
+            f.classList.remove("studio-flash"); void f.offsetWidth; f.classList.add("studio-flash");
+          }
         }
-        flashTimer = setTimeout(tick, 6000 + Math.random() * 7000);
+        const gp = (VIBE_PACKS[ov && ov.dataset.vibe] || VIBE_PACKS.moon).flashGap;
+        flashTimer = setTimeout(tick, gp[0] + Math.random() * (gp[1] - gp[0]));
       };
       flashTimer = setTimeout(tick, 4500 + Math.random() * 3500);
     }
@@ -5113,7 +5167,7 @@ let flashTimer = null;
       {
         key: "vibe",
         question: "Your vibe",
-        sub: "One emoji that says how your work feels · it floats by your name",
+        sub: "One emoji that sets your whole profile’s atmosphere · light, colour & motion",
         multi: false,
         isVibe: true,
         orbs: [
