@@ -1305,6 +1305,7 @@
     .tl-item svg { flex: none; }
     .tl-sep { color: rgba(255, 255, 255, 0.3); }
     .topbar-centre { display: inline-flex; align-items: center; gap: 8px; }
+    .profile-id-pills { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .topbar-verified { padding: 4px 10px 4px 7px; }
     .fact-icon { display: flex; justify-content: center; margin-bottom: 5px; color: rgba(255,255,255,0.55); }
     .fact-icon.gold { color: #e8b34b; }
@@ -2419,12 +2420,6 @@
       transform: translate(-50%, 0);
     }
 
-    /* TEMPORARY on-device geometry probe (remove after iPhone fit check) */
-    #probe { position: fixed; left: 8px; bottom: 100px; z-index: 999; font: 10px/1.55 ui-monospace, monospace; color: #fff; background: rgba(0,0,0,0.62); padding: 6px 9px; border-radius: 7px; pointer-events: none; white-space: pre; }
-    #probeDvh { position: fixed; left: -9999px; top: 0; width: 1px; height: 100dvh; visibility: hidden; }
-    #probeSat { position: fixed; left: -9999px; top: 0; width: 1px; height: env(safe-area-inset-top); visibility: hidden; }
-    #probeSab { position: fixed; left: -9999px; bottom: 0; width: 1px; height: env(safe-area-inset-bottom); visibility: hidden; }
-    #frameTest { position: fixed; inset: 0; border: 3px solid #2bff88; z-index: 998; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -2439,7 +2434,6 @@
     <button class="boot-reload" id="bootReload" onclick="location.reload()">Reload</button>
   </div>
   <div class="phone-stage">
-<div id="frameTest"></div><div id="probe">measuring…</div><div id="probeDvh"></div><div id="probeSat"></div><div id="probeSab"></div>
     <div class="app-shell" id="appShell">
       <div class="app-toast" id="appToast"></div>
 
@@ -4222,13 +4216,6 @@
           <button class="circle-glass-sm" onclick="closeProfile()" aria-label="Back">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-          <span class="topbar-centre">
-            <span class="template-lock-pill">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              ${templateLabel(tpl)}
-            </span>
-            ${c.sealed ? `<span class="glass-chip glass-chip-verified topbar-verified">${sealBadgeHTML(c)}</span>` : ""}
-          </span>
           <button class="circle-glass-sm" onclick="startChatWith('${c.id}')" aria-label="Message">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </button>
@@ -4252,6 +4239,13 @@
         <div class="apple-identity-overlap">
           <h1 class="apple-display-name">${escapeHtml(c.name)}${crownMarkHTML(c)}</h1>
           <div class="apple-subline">${escapeHtml(c.roles.join(" · "))} · ${escapeHtml(c.neighbourhood)}</div>
+        </div>
+        <div class="profile-id-pills">
+          <span class="template-lock-pill">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            ${templateLabel(tpl)}
+          </span>
+          ${c.sealed ? `<span class="glass-chip glass-chip-verified">${sealBadgeHTML(c)}</span>` : ""}
         </div>
 
         <div class="apple-action-row">
@@ -6484,21 +6478,6 @@ let flashTimer = null;
     updateUnreadBadge();
     renderMainTab();
 
-    // TEMPORARY geometry probe — reports real on-device viewport numbers.
-    const __probeTick = () => {
-      const el = document.getElementById("probe");
-      if (!el) return;
-      const shell = document.getElementById("appShell");
-      const r = shell ? shell.getBoundingClientRect() : { bottom: -1, height: -1 };
-      const g = (id) => { const e = document.getElementById(id); return e ? e.offsetHeight : -1; };
-      el.textContent =
-        "ih " + window.innerHeight + "  screen " + screen.height + "\n" +
-        "dvh " + g("probeDvh") + "  shellH " + Math.round(r.height) + "  shellBot " + Math.round(r.bottom) + "\n" +
-        "sat " + g("probeSat") + "  sab " + g("probeSab") + "  dpr " + window.devicePixelRatio + "  standalone " + (navigator.standalone === true);
-    };
-    window.addEventListener("resize", __probeTick);
-    setInterval(__probeTick, 1200);
-    setTimeout(__probeTick, 300);
     window.__lustreBooted = true;
     if (window.__bootTimer) clearTimeout(window.__bootTimer);
     const __bootSplash = document.getElementById("bootSplash");
