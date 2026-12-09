@@ -715,19 +715,16 @@
     /* ===== EMBER SEAL + AVAILABILITY + WINNERS HERO (8 Dec upgrades) ===== */
     /* Verified badge — its colour (--vacc) is sampled from the creator's own
        hero photo, so it blends with their profile like it grew there. */
-    .ember-seal { --vacc: #E5383B; display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px 3px 4px; border-radius: 999px; background: linear-gradient(120deg, color-mix(in srgb, var(--vacc) 19%, rgba(14,12,18,0.55)), color-mix(in srgb, var(--vacc) 8%, rgba(14,12,18,0.55))); border: 1px solid rgba(255, 255, 255, 0.07); box-shadow: 0 8px 22px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.14); color: color-mix(in srgb, var(--vacc) 52%, #ffffff); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: transform 0.18s ease, background 0.35s ease, border-color 0.35s ease, color 0.35s ease; }
+    .ember-seal { --vacc: #E5383B; display: inline-flex; align-items: center; justify-content: center; padding: 2px; background: transparent; border: none; box-shadow: none; color: var(--vacc); cursor: pointer; line-height: 0; transition: transform 0.18s ease; }
     .ember-seal:active { transform: scale(0.96); }
-    .ember-seal .seal-disc { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, color-mix(in srgb, var(--vacc) 68%, #ffffff), var(--vacc) 55%, color-mix(in srgb, var(--vacc) 60%, #000000)); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.28), inset 0 1px 1px rgba(255,255,255,0.5), inset 0 0 0 1px rgba(255,255,255,0.16); animation: sealGlow 9s ease-in-out infinite; color: #fff; flex: none; transition: background 0.35s ease; }
+    .ember-seal .seal-badge-svg { width: 25px; height: 25px; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); } .seal-badge-svg .seal-scallop { fill: color-mix(in srgb, var(--vacc, #E5383B) 70%, #ffffff); } .seal-badge-svg .seal-inner { fill: var(--vacc, #E5383B); }
     .glass-chip .ember-seal { background: transparent; border-color: transparent; box-shadow: none; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
     .creator-card-top .glass-chip { display: inline-flex; align-items: center; }
     /* Price as artwork: serif numerals, like the name typography. */
     .glass-chip-price { font-family: var(--font-serif); font-size: 13.5px; font-weight: 600; letter-spacing: 0.05em; padding: 5px 12px; }
-    .creator-card-top .ember-seal { font-size: 9.5px; gap: 5px; }
-    .creator-card-top .ember-seal .seal-disc { width: 15px; height: 15px; }
-    .creator-card-top .ember-seal svg { width: 8px; height: 8px; }
-    .apple-trust-line .ember-seal { vertical-align: middle; margin-left: 7px; font-size: 9.5px; gap: 5px; }
-    .apple-trust-line .ember-seal .seal-disc { width: 15px; height: 15px; }
-    .apple-trust-line .ember-seal svg { width: 8px; height: 8px; }
+    .creator-card-top .ember-seal .seal-badge-svg { width: 19px; height: 19px; }
+    .apple-trust-line .ember-seal { vertical-align: middle; margin-left: 7px; }
+    .apple-trust-line .ember-seal .seal-badge-svg { width: 17px; height: 17px; }
     /* Crown mark (Michael, 8 Dec, placement fixed 21:13): NO pill, no word —
        just a tiny gold crown perched on the creator's name, like it sits on
        their head in the artwork. Tappable to learn what it means. */
@@ -1112,7 +1109,14 @@
       letter-spacing: -0.015em;
       color: #fff;
       text-shadow: 0 6px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
     }
+    /* Crown is its own entity in a zero-width slot (Michael, 9 Dec): the
+       NAME centres exactly; the crown hangs off its right end. */
+    .crown-slot { width: 0; flex: none; position: relative; overflow: visible; }
+    .crown-slot .crown-mark { position: absolute; left: 9px; top: -5px; margin-left: 0; transform: rotate(-7deg); }
 
     /* Atmosphere name treatments — the pack, felt on the name itself. */
     .profile-overlay[data-vibe="heat"] .apple-display-name { text-shadow: 0 0 26px rgba(255, 110, 70, 0.5), 0 6px 28px rgba(0, 0, 0, 0.35); }
@@ -1305,7 +1309,14 @@
     .tl-item svg { flex: none; }
     .tl-sep { color: rgba(255, 255, 255, 0.3); }
     .topbar-centre { display: inline-flex; align-items: center; gap: 8px; }
-    .profile-id-pills { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .profile-id-pills { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+    .profile-id-pills .ember-seal .seal-badge-svg { width: 30px; height: 30px; }
+    .id-icon-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 2px 6px; background: none; border: none; color: rgba(255,255,255,0.9); font-size: 14.5px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer; font-family: inherit; }
+    .id-icon-btn:active { transform: scale(0.94); }
+    .seal-hero-badge { --vacc: #E5383B; display: flex; justify-content: center; margin: 2px auto 10px; color: var(--vacc); }
+    .seal-hero-badge .seal-badge-svg { width: 72px; height: 72px; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.4)); }
+    .seal-hero-badge .seal-badge-svg .seal-scallop { fill: color-mix(in srgb, var(--vacc) 70%, #ffffff); }
+    .seal-hero-badge .seal-badge-svg .seal-inner { fill: var(--vacc); }
     .topbar-verified { padding: 4px 10px 4px 7px; }
     .fact-icon { display: flex; justify-content: center; margin-bottom: 5px; color: rgba(255,255,255,0.55); }
     .fact-icon.gold { color: #e8b34b; }
@@ -2343,7 +2354,7 @@
 
     .bottom-sheet {
       width: 100%;
-      max-height: 86dvh;
+      max-height: 92dvh;
       overflow-y: auto;
       background: rgba(20, 19, 24, 0.94);
       backdrop-filter: blur(30px);
@@ -3516,9 +3527,21 @@
       });
       return items.join('<span class="tl-sep">·</span>');
     }
+    // Official Verified badge (Michael, 9 Dec): a scalloped seal that
+    // reads as "verified" on sight — no word needed. Tinted per creator
+    // from their hero photo via --vacc (hydrateVerifiedAccents).
+    const SEAL_SVG = `<svg class="seal-badge-svg" viewBox="0 0 48 48" aria-hidden="true"><path class="seal-scallop" d="M 48.15 24.00 C 48.15 24.35, 48.06 24.70, 47.92 25.04 C 47.78 25.38, 47.54 25.72, 47.29 26.04 C 47.03 26.35, 46.71 26.66, 46.41 26.95 C 46.11 27.24, 45.77 27.51, 45.49 27.79 C 45.22 28.07, 44.95 28.32, 44.75 28.60 C 44.56 28.88, 44.41 29.15, 44.33 29.45 C 44.25 29.75, 44.24 30.06, 44.27 30.39 C 44.30 30.73, 44.41 31.09, 44.51 31.46 C 44.61 31.84, 44.77 32.25, 44.88 32.65 C 44.99 33.05, 45.13 33.48, 45.18 33.88 C 45.24 34.28, 45.28 34.69, 45.24 35.06 C 45.19 35.42, 45.09 35.77, 44.91 36.08 C 44.74 36.38, 44.49 36.64, 44.19 36.86 C 43.90 37.09, 43.52 37.26, 43.15 37.41 C 42.77 37.56, 42.33 37.65, 41.93 37.76 C 41.52 37.86, 41.10 37.93, 40.72 38.03 C 40.34 38.13, 39.98 38.22, 39.67 38.36 C 39.37 38.50, 39.10 38.67, 38.88 38.88 C 38.67 39.10, 38.50 39.37, 38.36 39.67 C 38.22 39.98, 38.13 40.34, 38.03 40.72 C 37.93 41.10, 37.86 41.52, 37.76 41.93 C 37.65 42.33, 37.56 42.77, 37.41 43.15 C 37.26 43.52, 37.09 43.90, 36.86 44.19 C 36.64 44.49, 36.38 44.74, 36.08 44.91 C 35.77 45.09, 35.42 45.19, 35.06 45.24 C 34.69 45.28, 34.28 45.24, 33.88 45.18 C 33.48 45.13, 33.05 44.99, 32.65 44.88 C 32.25 44.77, 31.84 44.61, 31.46 44.51 C 31.09 44.41, 30.73 44.30, 30.39 44.27 C 30.06 44.24, 29.75 44.25, 29.45 44.33 C 29.15 44.41, 28.88 44.56, 28.60 44.75 C 28.32 44.95, 28.07 45.22, 27.79 45.49 C 27.51 45.77, 27.24 46.11, 26.95 46.41 C 26.66 46.71, 26.35 47.03, 26.04 47.29 C 25.72 47.54, 25.38 47.78, 25.04 47.92 C 24.70 48.06, 24.35 48.15, 24.00 48.15 C 23.65 48.15, 23.30 48.06, 22.96 47.92 C 22.62 47.78, 22.28 47.54, 21.96 47.29 C 21.65 47.03, 21.34 46.71, 21.05 46.41 C 20.76 46.11, 20.49 45.77, 20.21 45.49 C 19.93 45.22, 19.68 44.95, 19.40 44.75 C 19.12 44.56, 18.85 44.41, 18.55 44.33 C 18.25 44.25, 17.94 44.24, 17.61 44.27 C 17.27 44.30, 16.91 44.41, 16.54 44.51 C 16.16 44.61, 15.75 44.77, 15.35 44.88 C 14.95 44.99, 14.52 45.13, 14.12 45.18 C 13.72 45.24, 13.31 45.28, 12.94 45.24 C 12.58 45.19, 12.23 45.09, 11.93 44.91 C 11.62 44.74, 11.36 44.49, 11.14 44.19 C 10.91 43.90, 10.74 43.52, 10.59 43.15 C 10.44 42.77, 10.35 42.33, 10.24 41.93 C 10.14 41.52, 10.07 41.10, 9.97 40.72 C 9.87 40.34, 9.78 39.98, 9.64 39.67 C 9.50 39.37, 9.33 39.10, 9.12 38.88 C 8.90 38.67, 8.63 38.50, 8.33 38.36 C 8.02 38.22, 7.66 38.13, 7.28 38.03 C 6.90 37.93, 6.48 37.86, 6.07 37.76 C 5.67 37.65, 5.23 37.56, 4.85 37.41 C 4.48 37.26, 4.10 37.09, 3.81 36.86 C 3.51 36.64, 3.26 36.38, 3.09 36.08 C 2.91 35.77, 2.81 35.42, 2.76 35.06 C 2.72 34.69, 2.76 34.28, 2.82 33.88 C 2.87 33.48, 3.01 33.05, 3.12 32.65 C 3.23 32.25, 3.39 31.84, 3.49 31.46 C 3.59 31.09, 3.70 30.73, 3.73 30.39 C 3.76 30.06, 3.75 29.75, 3.67 29.45 C 3.59 29.15, 3.44 28.88, 3.25 28.60 C 3.05 28.32, 2.78 28.07, 2.51 27.79 C 2.23 27.51, 1.89 27.24, 1.59 26.95 C 1.29 26.66, 0.97 26.35, 0.71 26.04 C 0.46 25.72, 0.22 25.38, 0.08 25.04 C -0.06 24.70, -0.15 24.35, -0.15 24.00 C -0.15 23.65, -0.06 23.30, 0.08 22.96 C 0.22 22.62, 0.46 22.28, 0.71 21.96 C 0.97 21.65, 1.29 21.34, 1.59 21.05 C 1.89 20.76, 2.23 20.49, 2.51 20.21 C 2.78 19.93, 3.05 19.68, 3.25 19.40 C 3.44 19.12, 3.59 18.85, 3.67 18.55 C 3.75 18.25, 3.76 17.94, 3.73 17.61 C 3.70 17.27, 3.59 16.91, 3.49 16.54 C 3.39 16.16, 3.23 15.75, 3.12 15.35 C 3.01 14.95, 2.87 14.52, 2.82 14.12 C 2.76 13.72, 2.72 13.31, 2.76 12.94 C 2.81 12.58, 2.91 12.23, 3.09 11.92 C 3.26 11.62, 3.51 11.36, 3.81 11.14 C 4.10 10.91, 4.48 10.74, 4.85 10.59 C 5.23 10.44, 5.67 10.35, 6.07 10.24 C 6.48 10.14, 6.90 10.07, 7.28 9.97 C 7.66 9.87, 8.02 9.78, 8.33 9.64 C 8.63 9.50, 8.90 9.33, 9.12 9.12 C 9.33 8.90, 9.50 8.63, 9.64 8.33 C 9.78 8.02, 9.87 7.66, 9.97 7.28 C 10.07 6.90, 10.14 6.48, 10.24 6.07 C 10.35 5.67, 10.44 5.23, 10.59 4.85 C 10.74 4.48, 10.91 4.10, 11.14 3.81 C 11.36 3.51, 11.62 3.26, 11.92 3.09 C 12.23 2.91, 12.58 2.81, 12.94 2.76 C 13.31 2.72, 13.72 2.76, 14.12 2.82 C 14.52 2.87, 14.95 3.01, 15.35 3.12 C 15.75 3.23, 16.16 3.39, 16.54 3.49 C 16.91 3.59, 17.27 3.70, 17.61 3.73 C 17.94 3.76, 18.25 3.75, 18.55 3.67 C 18.85 3.59, 19.12 3.44, 19.40 3.25 C 19.68 3.05, 19.93 2.78, 20.21 2.51 C 20.49 2.23, 20.76 1.89, 21.05 1.59 C 21.34 1.29, 21.65 0.97, 21.96 0.71 C 22.28 0.46, 22.62 0.22, 22.96 0.08 C 23.30 -0.06, 23.65 -0.15, 24.00 -0.15 C 24.35 -0.15, 24.70 -0.06, 25.04 0.08 C 25.38 0.22, 25.72 0.46, 26.04 0.71 C 26.35 0.97, 26.66 1.29, 26.95 1.59 C 27.24 1.89, 27.51 2.23, 27.79 2.51 C 28.07 2.78, 28.32 3.05, 28.60 3.25 C 28.88 3.44, 29.15 3.59, 29.45 3.67 C 29.75 3.75, 30.06 3.76, 30.39 3.73 C 30.73 3.70, 31.09 3.59, 31.46 3.49 C 31.84 3.39, 32.25 3.23, 32.65 3.12 C 33.05 3.01, 33.48 2.87, 33.88 2.82 C 34.28 2.76, 34.69 2.72, 35.06 2.76 C 35.42 2.81, 35.77 2.91, 36.07 3.09 C 36.38 3.26, 36.64 3.51, 36.86 3.81 C 37.09 4.10, 37.26 4.48, 37.41 4.85 C 37.56 5.23, 37.65 5.67, 37.76 6.07 C 37.86 6.48, 37.93 6.90, 38.03 7.28 C 38.13 7.66, 38.22 8.02, 38.36 8.33 C 38.50 8.63, 38.67 8.90, 38.88 9.12 C 39.10 9.33, 39.37 9.50, 39.67 9.64 C 39.98 9.78, 40.34 9.87, 40.72 9.97 C 41.10 10.07, 41.52 10.14, 41.93 10.24 C 42.33 10.35, 42.77 10.44, 43.15 10.59 C 43.52 10.74, 43.90 10.91, 44.19 11.14 C 44.49 11.36, 44.74 11.62, 44.91 11.93 C 45.09 12.23, 45.19 12.58, 45.24 12.94 C 45.28 13.31, 45.24 13.72, 45.18 14.12 C 45.13 14.52, 44.99 14.95, 44.88 15.35 C 44.77 15.75, 44.61 16.16, 44.51 16.54 C 44.41 16.91, 44.30 17.27, 44.27 17.61 C 44.24 17.94, 44.25 18.25, 44.33 18.55 C 44.41 18.85, 44.56 19.12, 44.75 19.40 C 44.95 19.68, 45.22 19.93, 45.49 20.21 C 45.77 20.49, 46.11 20.76, 46.41 21.05 C 46.71 21.34, 47.03 21.65, 47.29 21.96 C 47.54 22.28, 47.78 22.62, 47.92 22.96 C 48.06 23.30, 48.15 23.65, 48.15 24.00 Z"/><circle class="seal-inner" cx="24" cy="24" r="16.6"/><path d="M20 6 9 17l-5-5" transform="translate(10.6 10.6) scale(1.12)" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     function sealBadgeHTML(c) {
       if (!c.sealed) return "";
-      return `<span class="ember-seal" data-verified-for="${c.id}" role="button" tabindex="0" title="What Verified means" onclick="event.stopPropagation(); openSealModal('${c.id}')" style="cursor:pointer;"><span class="seal-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Verified</span>`;
+      return `<span class="ember-seal" data-verified-for="${c.id}" role="button" tabindex="0" title="Verified — what it means" aria-label="Verified creator" onclick="event.stopPropagation(); openSealModal('${c.id}')">${SEAL_SVG}</span>`;
+    }
+    function openAdultBadgeInfo() {
+      openSheet(`
+        <div class="sheet-handle"></div>
+        <h3 style="font-family:var(--font-serif); font-size:21px; text-align:center; margin-bottom:6px;">18+ Creator</h3>
+        <p style="font-size:13px; line-height:1.55; color:var(--text-secondary);">This creator is listed in Lustre's 18+ directory. Their hub profile stays strictly SFW — no adult content is hosted in the hub. Anything beyond the hub lives behind the creator's own age-gated links.</p>
+        <button class="btn-primary-pill" style="width:100%; margin-top:14px;" onclick="closeSheet()">Got it</button>
+      `);
     }
     function switchProfileTab(btn, panelId) {
       const ov = document.getElementById("profileOverlay");
@@ -3533,7 +3556,7 @@
       const tpl = c.primaryTemplate || determineSystemTemplate(c.roles);
       const isAdult = tpl === "adult" || c.roles.includes("Adult Creator");
       const checkRow = (label, sub) => `
-        <div style="display:flex; gap:11px; align-items:flex-start; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="display:flex; gap:11px; align-items:flex-start; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
           <span style="width:22px; height:22px; border-radius:50%; background:rgba(229,56,59,0.16); color:#ff8a8d; display:flex; align-items:center; justify-content:center; flex:none; margin-top:1px;">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
@@ -3544,7 +3567,7 @@
         </div>`;
       openSheet(`
         <div class="sheet-handle"></div>
-        <div class="seal-stamp" data-verified-for="${c.id}" style="animation:none; transform:rotate(-10deg);"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="seal-hero-badge" data-verified-for="${c.id}">${SEAL_SVG}</div>
         <h3 style="font-family:var(--font-serif); font-size:21px; text-align:center; margin-bottom:4px;">Verified</h3>
         <div style="text-align:center; font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">${escapeHtml(c.name)} is a <span style="color:#ffb3b5; font-weight:700;">Verified</span> creator</div>
         <p style="font-size:13px; line-height:1.55; color:var(--text-secondary); margin-bottom:8px;">
@@ -3555,7 +3578,7 @@
         ${checkRow("Booking record", escapeHtml(c.shortTrust) + " through the hub, confirmed by both parties")}
         ${c.managed ? checkRow("Lustre Roster · Managed", "Professionally represented by Lustre \u2014 shoots, posting and memberships handled by the team") : ""}
         ${checkRow("Community standing", "No upheld reports; Verified status is withdrawn if standards slip")}
-        <button class="btn-primary-pill" style="width:100%; margin-top:16px;" onclick="closeSheet()">Got it</button>
+        <button class="btn-primary-pill" style="width:100%; margin-top:14px;" onclick="closeSheet()">Got it</button>
       `);
     }
     // Face-aware framing: object-position from the measured face centre,
@@ -3577,7 +3600,7 @@
       const c = getCreator(creatorId);
       if (!c) return;
       const row = (label, sub) => `
-        <div style="display:flex; gap:11px; align-items:flex-start; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="display:flex; gap:11px; align-items:flex-start; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
           <span style="width:22px; height:22px; border-radius:50%; background:rgba(232,179,75,0.16); color:#f3d489; display:flex; align-items:center; justify-content:center; flex:none; margin-top:1px;">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
@@ -3597,7 +3620,7 @@
         ${row("Earned through engagement", "Real activity in the hub over time — not a purchase, not a shortcut")}
         ${row("The living portrait", "A short studio film replaces the still hero photo, crafted individually")}
         ${row("Reviewed by a human", "Every Crown is checked before it lands — farming doesn't fool anyone")}
-        <button class="btn-primary-pill" style="width:100%; margin-top:16px;" onclick="closeSheet()">Got it</button>
+        <button class="btn-primary-pill" style="width:100%; margin-top:14px;" onclick="closeSheet()">Got it</button>
       `);
     }
     const AVAIL_META = {
@@ -4237,16 +4260,13 @@
         <div class="hero-fade-bridge" id="heroFadeBridge"></div>
 
         <div class="apple-identity-overlap">
-          <h1 class="apple-display-name">${escapeHtml(c.name)}${crownMarkHTML(c)}</h1>
+          <h1 class="apple-display-name"><span class="name-text">${escapeHtml(c.name)}</span><span class="crown-slot">${crownMarkHTML(c)}</span></h1>
           <div class="apple-subline">${escapeHtml(c.roles.join(" · "))} · ${escapeHtml(c.neighbourhood)}</div>
         </div>
-        <div class="profile-id-pills">
-          <span class="template-lock-pill">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            ${templateLabel(tpl)}
-          </span>
-          ${c.sealed ? `<span class="glass-chip glass-chip-verified">${sealBadgeHTML(c)}</span>` : ""}
-        </div>
+        ${(c.sealed || isAdult) ? `<div class="profile-id-pills">
+          ${c.sealed ? sealBadgeHTML(c) : ""}
+          ${isAdult ? `<button class="id-icon-btn" onclick="openAdultBadgeInfo()" aria-label="18 plus creator — what it means"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>18+</span></button>` : ""}
+        </div>` : ""}
 
         <div class="apple-action-row">
           <button class="circle-glass-action ${isSaved ? "saved" : ""}" id="shortlistBtn" onclick="toggleShortlist('${c.id}')" aria-label="Shortlist" ${isOwn ? "hidden" : ""}>
@@ -6466,6 +6486,36 @@ let flashTimer = null;
       document.getElementById("sheetBackdrop").classList.remove("open");
       document.getElementById("appShell").classList.remove("sheet-open");
     }
+
+    // Swipe-down to close ANY sheet (Michael, 9 Dec): drag from the
+    // handle, or pull down while the sheet is scrolled to its top.
+    (function () {
+      const sheet = document.getElementById("bottomSheet");
+      const backdrop = document.getElementById("sheetBackdrop");
+      if (!sheet || !backdrop) return;
+      let startY = null, dy = 0, dragging = false;
+      sheet.addEventListener("touchstart", (e) => {
+        if (!backdrop.classList.contains("open")) return;
+        const onHandle = !!(e.target.closest && e.target.closest(".sheet-handle"));
+        if (sheet.scrollTop <= 0 || onHandle) { startY = e.touches[0].clientY; dy = 0; dragging = true; }
+      }, { passive: true });
+      sheet.addEventListener("touchmove", (e) => {
+        if (!dragging || startY === null) return;
+        dy = Math.max(0, e.touches[0].clientY - startY);
+        sheet.style.transition = "none";
+        sheet.style.transform = "translateY(" + dy + "px)";
+      }, { passive: true });
+      const end = () => {
+        if (!dragging) return;
+        dragging = false; startY = null;
+        sheet.style.transition = "";
+        if (dy > 90) closeSheet();
+        sheet.style.transform = "";
+        dy = 0;
+      };
+      sheet.addEventListener("touchend", end);
+      sheet.addEventListener("touchcancel", end);
+    })();
 
     function handleBackdropClick(e) {
       if (e.target.id === "sheetBackdrop") closeSheet();
