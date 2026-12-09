@@ -2424,6 +2424,7 @@
     #probeDvh { position: fixed; left: -9999px; top: 0; width: 1px; height: 100dvh; visibility: hidden; }
     #probeSat { position: fixed; left: -9999px; top: 0; width: 1px; height: env(safe-area-inset-top); visibility: hidden; }
     #probeSab { position: fixed; left: -9999px; bottom: 0; width: 1px; height: env(safe-area-inset-bottom); visibility: hidden; }
+    #frameTest { position: fixed; inset: 0; border: 3px solid #2bff88; z-index: 998; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -2438,7 +2439,7 @@
     <button class="boot-reload" id="bootReload" onclick="location.reload()">Reload</button>
   </div>
   <div class="phone-stage">
-<div id="probe">measuring…</div><div id="probeDvh"></div><div id="probeSat"></div><div id="probeSab"></div>
+<div id="frameTest"></div><div id="probe">measuring…</div><div id="probeDvh"></div><div id="probeSat"></div><div id="probeSab"></div>
     <div class="app-shell" id="appShell">
       <div class="app-toast" id="appToast"></div>
 
@@ -2804,7 +2805,7 @@
       {
         id: "sienna",
         vibe: "😈",
-        focus: [47, 32],
+        focus: [47, 10],
         sealed: true,
         availability: "now",
         name: "Sienna Sol",
@@ -3862,7 +3863,7 @@
         ov.style.setProperty("--vacc", rgbStr(accentFromRich(rgb).map((v, i) => Math.round(v * 0.55 + pack.accent[i] * 0.45))));
         const melt = document.getElementById("appleHeroMelt");
         if (melt) {
-          melt.style.background = `linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, transparent 30%, ${rgbStr(rgb, 0.16)} 55%, ${rgbStr(rgb, 0.38)} 74%, ${rgbStr(darker, 0.72)} 90%, ${rgbStr(darker, 1)} 100%)`;
+          melt.style.background = `linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, transparent 30%, ${rgbStr(rgb, 0.16)} 55%, ${rgbStr(rgb, 0.38)} 74%, ${rgbStr(darker, 0.72)} 90%, ${rgbStr(darker, 1)} 100%)`;
         }
         const bridge = document.getElementById("heroFadeBridge");
         if (bridge) {
