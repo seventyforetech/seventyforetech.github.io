@@ -777,11 +777,12 @@
     .wh-trace { position: absolute; inset: 0; z-index: 6; pointer-events: none; --wh-trace: #d8c9a3; }
     .wh-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .wh-trace rect { fill: none; stroke-linecap: round; }
-    .wh-trace .wh-track { stroke: rgba(255,255,255,0.11); stroke-width: 1.5; }
-    .wh-trace .wh-seg { stroke: var(--wh-trace); stroke-width: 1.5; transition: stroke 1.2s ease; }
-    .wh-trace .wh-tip { stroke: var(--wh-trace); stroke-width: 1.5; opacity: 0.5; filter: blur(2.5px); transition: stroke 1.2s ease; }
+    .wh-trace .wh-track { stroke: rgba(255,255,255,0.10); stroke-width: 1; }
+    .wh-trace .wh-seg { stroke: var(--wh-trace); stroke-width: 1.1; }
+    .wh-trace .wh-tail { stroke: var(--wh-trace); stroke-width: 0.8; opacity: 0.38; filter: blur(1.2px); }
+    .wh-trace .wh-tip { stroke: var(--wh-trace-hot, var(--wh-trace)); stroke-width: 2; opacity: 0.85; filter: blur(2.5px); }
     .wh-trace .wh-fills { transition: opacity 0.65s ease; }
-    @media (prefers-reduced-motion: reduce) { .wh-trace .wh-seg, .wh-trace .wh-tip, .wh-trace .wh-fills { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .wh-trace .wh-seg, .wh-trace .wh-tip, .wh-trace .wh-tail, .wh-trace .wh-fills { transition: none; } }
     .winners-hero .wh-body { position: absolute; left: 16px; right: 16px; bottom: 14px; }
     .wh-kicker { display: inline-flex; align-items: center; gap: 6px; color: #ffb3b5; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 5px; }
     .wh-name { font-family: var(--font-serif); font-size: 24px; color: #fff; line-height: 1.05; }
@@ -3907,7 +3908,7 @@
           <rect class="wh-track" id="whTrackRect"/>
           <g class="wh-fills" id="whFills">
             ${FEATURED_WINNERS.map((_, i) => `<rect class="wh-seg" data-seg="${i}" stroke-dasharray="0 1000"/>`).join("")}
-            <rect class="wh-tip" id="whTip" stroke-dasharray="0 1000"/>
+            <rect class="wh-tail" id="whTail" stroke-dasharray="0 1000"/><rect class="wh-tip" id="whTip" stroke-dasharray="0 1000"/>
           </g>
         </svg></div>`);
         whLapStart = Date.now();
@@ -3942,6 +3943,11 @@
     let whLapStart = Date.now();
     let whPhase = "run"; // run | hold | fade
     const WH_TRACE_PL = 1000;
+    // v32 colour drift state: mutedTraceColour() stashes each new photo's
+    // HSL here; the frame driver glides the shown hue toward it and sweeps
+    // it gently as the lap travels (Michael, 10 Dec: shift colour, neo,
+    // dynamic — kept gallery-grade, never a rainbow).
+    let whHueTarget = 43, whHueShown = 43, whSatShown = 0.3, whLightShown = 0.62;
     // Professional colour discipline: sampled colour, desaturated ~35% and
     // lifted toward tinted light — never neon.
     function mutedTraceColour(rgb) {
@@ -3962,6 +3968,7 @@
       if (h < 60) { rr = c; gg = x; bb = 0; } else if (h < 120) { rr = x; gg = c; bb = 0; }
       else if (h < 180) { rr = 0; gg = c; bb = x; } else if (h < 240) { rr = 0; gg = x; bb = c; }
       else if (h < 300) { rr = x; gg = 0; bb = c; } else { rr = c; gg = 0; bb = x; }
+      whHueTarget = h; whSatShown = s; whLightShown = l;
       return [Math.round((rr + m) * 255), Math.round((gg + m) * 255), Math.round((bb + m) * 255)];
     }
     // Real pixel geometry: the rect is inset 1.25px with radius 20.75px so
@@ -3995,8 +4002,18 @@
         });
         if (fills) fills.style.opacity = 0.35;
         if (tip) tip.setAttribute("stroke-dasharray", `0 ${WH_TRACE_PL}`);
+        const tailRm = document.getElementById("whTail");
+        if (tailRm) tailRm.setAttribute("stroke-dasharray", `0 ${WH_TRACE_PL}`);
         return;
       }
+      // v32: glide hue toward the photo's hue (shortest arc, never a jump),
+      // then sweep +12deg per photo as the lap travels.
+      const dh = ((whHueTarget - whHueShown + 540) % 360) - 180;
+      whHueShown = (whHueShown + dh * 0.045 + 360) % 360;
+      const pForHue = whPhase === "run" ? Math.min(1, (Date.now() - whLapStart) / 9000) : 1;
+      const hueNow = (whHueShown + (idx + pForHue) * 12) % 360;
+      trace.style.setProperty("--wh-trace", `hsl(${hueNow.toFixed(1)} ${(whSatShown * 100).toFixed(0)}% ${(whLightShown * 100).toFixed(0)}%)`);
+      trace.style.setProperty("--wh-trace-hot", `hsl(${((hueNow + 14) % 360).toFixed(1)} ${Math.min(88, whSatShown * 100 + 26).toFixed(0)}% ${Math.min(80, whLightShown * 100 + 10).toFixed(0)}%)`);
       if (fills) fills.style.opacity = whPhase === "fade" ? 0 : 1;
       const p = whPhase === "run" ? Math.min(1, (Date.now() - whLapStart) / 9000) : 1;
       segs.forEach((r, i) => {
@@ -4014,9 +4031,21 @@
         const head = idx * SEG + GAP / 2 + SEGLEN * p;
         tip.setAttribute("stroke-dasharray", `${show ? TIP : 0} ${WH_TRACE_PL}`);
         tip.setAttribute("stroke-dashoffset", `${-(head - TIP)}`);
+        const tail = document.getElementById("whTail");
+        if (tail) {
+          const TAIL = 30;
+          tail.setAttribute("stroke-dasharray", `${show ? TAIL : 0} ${WH_TRACE_PL}`);
+          tail.setAttribute("stroke-dashoffset", `${-(head - TIP - TAIL)}`);
+        }
       }
     }
-    setInterval(updateWhTrace, 120);
+    // v32 smoothness: requestAnimationFrame replaces the old 120ms interval
+    // (~8fps — the stagger Michael flagged). Writes are skipped while the
+    // feed isn't on screen or the page is hidden.
+    (function whTraceLoop() {
+      if (state.activeTab === "feed" && !document.hidden) updateWhTrace();
+      requestAnimationFrame(whTraceLoop);
+    })();
     window.addEventListener("resize", layoutWhTrace);
     setInterval(() => {
       if (state.activeTab !== "feed") return;
