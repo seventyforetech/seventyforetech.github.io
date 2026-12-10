@@ -334,6 +334,7 @@
     /* With the nav gone inside a thread, the composer sits near the true
        bottom of the screen instead of floating 96px above it. */
     .app-shell.chat-thread-open .main-viewport.in-chat-thread { padding-bottom: 18px; }
+    .app-shell.chat-thread-open .main-viewport.in-chat-thread { padding-top: calc(16px + var(--sat, 0px)); }
 
     .main-viewport::-webkit-scrollbar {
       display: none;
