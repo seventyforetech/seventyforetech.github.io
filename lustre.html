@@ -613,7 +613,7 @@
       backdrop-filter: blur(28px) saturate(1.25);
       -webkit-backdrop-filter: blur(28px) saturate(1.25);
       border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40);
     }
 
     .nav-btn {
@@ -7282,5 +7282,51 @@ let flashTimer = null;
     })();
 
   </script>
+
+<style>
+/* v30 — bottom-line law: shell content melts into the canvas colour;
+   the canvas always wears the topmost surface's bottom-edge colour. */
+.phone-stage{transition:background-color 1.8s ease;}
+.main-viewport{-webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 92px), transparent 100%);
+ mask-image:linear-gradient(to bottom, #000 calc(100% - 92px), transparent 100%);}
+.app-shell.chat-thread-open .main-viewport{-webkit-mask-image:none; mask-image:none;}
+</style>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function surfaceColor(){
+    var w=$('welcomeOverlay'); if(w&&w.classList.contains('open'))return getComputedStyle(w).backgroundColor;
+    var bd=$('boardOverlay'); if(bd&&bd.classList.contains('open'))return getComputedStyle(bd).backgroundColor;
+    var ad=$('adminOverlay'); if(ad&&ad.classList.contains('open'))return getComputedStyle(ad).backgroundColor;
+    var lb=$('photoLightbox'); if(lb&&lb.classList.contains('open')){ var m=getComputedStyle(lb).backgroundColor.match(/(\d+)\D+(\d+)\D+(\d+)/); if(m)return 'rgb('+Math.round(m[1]*0.72)+', '+Math.round(m[2]*0.72)+', '+Math.round(m[3]*0.72)+')'; return getComputedStyle(lb).backgroundColor; }
+    var sb=$('sheetBackdrop'); if(sb&&sb.classList.contains('open'))return 'rgb(20, 19, 24)';
+    var ov=$('profileOverlay'); if(ov&&ov.classList.contains('open')){ var pc=ov.querySelector('.profile-content');
+      if(pc){ var mm=(getComputedStyle(pc).backgroundImage||'').match(/rgb\(\s*\d+,\s*\d+,\s*\d+\)/g); if(mm&&mm.length)return mm[mm.length-1];
+        var pbc=getComputedStyle(pc).backgroundColor; if(pbc&&pbc!=='rgba(0, 0, 0, 0)')return pbc; }
+      return ov.style.backgroundColor||getComputedStyle(ov).backgroundColor; }
+    return null;
+  }
+  var last='__init__';
+  function sync(){
+    var c=surfaceColor(); if(c===last)return; last=c;
+    var de=document.documentElement, bo=document.body, st=document.querySelector('.phone-stage');
+    var els=[de,bo,st].filter(Boolean);
+    if(c){ els.forEach(function(e){ e.style.transitionDuration='0.45s'; });
+      try{ setThemeColor(c); }catch(e){}
+      setTimeout(function(){ els.forEach(function(e){ e.style.transitionDuration=''; }); },650);
+    } else {
+      var raw=(getComputedStyle($('appShell')).getPropertyValue('--ambient-raw')||'').trim().split(/\s+/).map(Number);
+      if(raw.length===3&&raw.every(function(n){return !isNaN(n);})){ try{ applyAmbient(raw); }catch(e){} }
+    }
+  }
+  var mo=new MutationObserver(function(){ setTimeout(sync,30); });
+  ['welcomeOverlay','boardOverlay','adminOverlay','photoLightbox','sheetBackdrop','profileOverlay'].forEach(function(id){
+    var el=$(id); if(el) mo.observe(el,{attributes:true,attributeFilter:['class','style']});
+  });
+  var sh=$('appShell'); if(sh) mo.observe(sh,{attributes:true,attributeFilter:['style','class']});
+  setInterval(function(){ last='__poll__'; sync(); }, 600);
+  window.__lustreCanvasSync=sync;
+})();
+</script>
 </body>
 </html>
