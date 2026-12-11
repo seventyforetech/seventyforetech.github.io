@@ -143,6 +143,9 @@
        profiles are set in Cormorant, so the brand speaks the same type. */
     .brand-lockup { display: flex; align-items: center; gap: 11px; }
     .brand-mark { flex: none; filter: drop-shadow(0 2px 9px rgba(232,179,75,0.38)); touch-action: none; cursor: pointer; }
+    .brand-mark { animation: starBreathe 11s ease-in-out infinite; }
+    @keyframes starBreathe { 0%, 78%, 100% { filter: drop-shadow(0 2px 9px rgba(232,179,75,0.38)) brightness(1); } 88% { filter: drop-shadow(0 2px 14px rgba(232,179,75,0.75)) brightness(1.16); } }
+    @media (prefers-reduced-motion: reduce) { .brand-mark { animation: none; } }
     .brand-mark.arch-charging { animation: archCharge 1.2s ease-in forwards; }
     @keyframes archCharge { from { filter: drop-shadow(0 2px 9px rgba(232,179,75,0.38)) brightness(1); } to { filter: drop-shadow(0 2px 16px rgba(232,179,75,0.95)) brightness(1.18); } }
     .brand-mark.arch-knock { animation: archKnock 0.6s ease-out; }
@@ -2567,10 +2570,8 @@
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sealGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E3AC"/><stop offset=".45" stop-color="#DDBB6A"/><stop offset=".58" stop-color="#BE9843"/><stop offset="1" stop-color="#EBD28B"/></linearGradient><radialGradient id="sealGoldInner" cx=".35" cy=".3" r=".95"><stop offset="0" stop-color="#ECD28F"/><stop offset=".6" stop-color="#C69E47"/><stop offset="1" stop-color="#A87F30"/></radialGradient></defs></svg>
   <div id="bootSplash" role="status" aria-label="Lustre is loading">
-    <svg width="54" height="54" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M12.5 41 V22.5 a11.5 11.5 0 0 1 23 0 V41" stroke="#e5c687" stroke-width="3" stroke-linecap="round"/>
-      <path d="M7 44.5 H41" stroke="#e5c687" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="24" cy="23.5" r="3.6" fill="#e5c687"/>
+    <svg width="54" height="54" viewBox="0 0 104 104" fill="none" aria-hidden="true">
+      <path fill-rule="evenodd" fill="#e5c687" d="M 52.0 2.0 Q 59.0 45.0 96.0 52.0 Q 59.0 59.0 52.0 102.0 Q 45.0 59.0 8.0 52.0 Q 45.0 45.0 52.0 2.0 Z M 47 52 a 5 5 0 1 0 10 0 a 5 5 0 1 0 -10 0"/>
     </svg>
     <div class="boot-wordmark">Lustre</div>
     <div class="boot-msg" id="bootMsg">Opening the hub…</div>
@@ -2581,32 +2582,16 @@
       <div class="app-toast" id="appToast"></div>
 
       <!-- Top Header -->
-      <div class="ptr-chip" id="ptrChip" aria-hidden="true"><svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="#e8b44b" stroke-width="2.6" stroke-linecap="round"><path d="M14 40 V26 a10 10 0 0 1 20 0 V40"/><circle cx="24" cy="33" r="1.6" fill="#e8b44b" stroke="none"/></svg></div>
+      <div class="ptr-chip" id="ptrChip" aria-hidden="true"><svg viewBox="0 0 104 104" width="20" height="20" aria-hidden="true"><path fill-rule="evenodd" fill="#e8b44b" d="M 52.0 2.0 Q 59.0 45.0 96.0 52.0 Q 59.0 59.0 52.0 102.0 Q 45.0 59.0 8.0 52.0 Q 45.0 45.0 52.0 2.0 Z M 47 52 a 5 5 0 1 0 10 0 a 5 5 0 1 0 -10 0"/></svg></div>
       <header class="app-header">
         <div class="brand-lockup">
-          <svg class="brand-mark" width="29" height="29" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <svg class="brand-mark" width="30" height="30" viewBox="0 0 104 104" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id="brandGold" x1="8" y1="2" x2="40" y2="46" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#fff3c4"/><stop offset="0.38" stop-color="#eec25e"/><stop offset="0.72" stop-color="#b98a2e"/><stop offset="1" stop-color="#e8b34b"/>
+              <linearGradient id="brandStarGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F4E3AC"/><stop offset="0.55" stop-color="#DDBB6A"/><stop offset="1" stop-color="#BE9843"/>
               </linearGradient>
-              <linearGradient id="brandShine" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-              </linearGradient>
-              <clipPath id="brandClip">
-                <path d="M12.5 41 V22.5 a11.5 11.5 0 0 1 23 0 V41" stroke="#000" stroke-width="3.4" fill="none"/>
-                <path d="M18 41 V24 a6 6 0 0 1 12 0 V41" stroke="#000" stroke-width="1.6" fill="none"/>
-                <rect x="6" y="43.2" width="36" height="2.6"/>
-                <circle cx="24" cy="23.5" r="6.6"/>
-              </clipPath>
             </defs>
-            <path d="M12.5 41 V22.5 a11.5 11.5 0 0 1 23 0 V41" stroke="url(#brandGold)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 41 V24 a6 6 0 0 1 12 0 V41" stroke="url(#brandGold)" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
-            <path d="M7 44.5 H41" stroke="url(#brandGold)" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="24" cy="23.5" r="6.4" stroke="url(#brandGold)" stroke-width="1" opacity="0.4"/>
-            <circle cx="24" cy="23.5" r="3.6" fill="url(#brandGold)"/>
-            <g clip-path="url(#brandClip)">
-              <rect class="brand-shine-band" x="-16" y="-4" width="13" height="56" fill="url(#brandShine)" transform="rotate(18 24 24)"/>
-            </g>
+            <path fill-rule="evenodd" fill="url(#brandStarGold)" d="M 52.0 2.0 Q 59.0 45.0 96.0 52.0 Q 59.0 59.0 52.0 102.0 Q 45.0 59.0 8.0 52.0 Q 45.0 45.0 52.0 2.0 Z M 47 52 a 5 5 0 1 0 10 0 a 5 5 0 1 0 -10 0"/>
           </svg>
           <div class="wordmark">Lustre</div>
         </div>
@@ -7372,7 +7357,7 @@ let flashTimer = null;
           border-radius: 50%; display: grid; place-items: center; opacity: 0; pointer-events: none;
           background: rgba(24, 20, 32, 0.72); border: 1px solid rgba(232, 179, 75, 0.35);
           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .ptr-chip.armed svg { stroke: #ffd97a; filter: drop-shadow(0 0 6px rgba(232,179,75,0.8)); }
+        .ptr-chip.armed svg { filter: drop-shadow(0 0 7px rgba(255,217,122,0.95)); }
         .ptr-chip.refreshing { animation: ptrPulse 0.7s ease; }
         @keyframes ptrPulse { 0% { transform: translate(-50%, 6px) scale(1); } 40% { transform: translate(-50%, 6px) scale(1.22); } 100% { transform: translate(-50%, 6px) scale(1); } }
         @media (prefers-reduced-motion: reduce) { .ptr-chip.refreshing { animation: none; } }`;
