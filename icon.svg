@@ -1,7 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" fill="#17121f"/>
-  <path d="M12.5 41 V22.5 a11.5 11.5 0 0 1 23 0 V41" stroke="#e5c687" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M18 41 V24 a6 6 0 0 1 12 0 V41" stroke="#e5c687" stroke-width="1.6" fill="none"/>
-  <path d="M7 44.5 H41" stroke="#e5c687" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="24" cy="23.5" r="3.6" fill="#e5c687"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F4E3AC"/><stop offset=".55" stop-color="#DDBB6A"/><stop offset="1" stop-color="#BE9843"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#lg)" d="M 52.0 2.0 Q 59.0 45.0 96.0 52.0 Q 59.0 59.0 52.0 102.0 Q 45.0 59.0 8.0 52.0 Q 45.0 45.0 52.0 2.0 Z M 47 52 a 5 5 0 1 0 10 0 a 5 5 0 1 0 -10 0"/></svg>
